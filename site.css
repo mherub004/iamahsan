@@ -975,3 +975,51 @@ footer { background:#e9eee9;border-color:#d5dfd7;font:500 10px var(--sans); }
  .quick-tile strong { font-size:14px; }
  #about,#skills,#experience,#projects,#education,#contact { padding:58px 0; }
 }
+
+
+/* uCard reference-matched layout */
+:root{--ucard-ink:#343a40;--ucard-muted:#7b838a;--ucard-accent:#e45b5b;--ucard-line:#e9ecef}
+body{background:#f2f3f5;color:var(--ucard-ink);font-family:Arial,Helvetica,sans-serif}
+nav{display:none!important}
+#hero.ucard-home{width:min(980px,calc(100% - 36px));margin:54px auto 28px;padding:0;background:transparent;border:0}
+.ucard-profile{text-align:center;margin:0 auto 34px}
+.ucard-avatar{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 3px 18px rgba(0,0,0,.12)}
+.ucard-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.ucard-profile h1{font:600 32px/1.2 Arial,sans-serif;letter-spacing:-.7px;color:#343a40;margin:0 0 7px}
+.ucard-tagline{font:15px/1.5 Arial,sans-serif;color:#858b91;margin:0}
+.ucard-social{display:flex;justify-content:center;gap:9px;margin-top:17px}
+.ucard-social a{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#626a71;text-decoration:none;font-size:11px;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.ucard-social a:hover{background:var(--ucard-accent);color:#fff}
+.ucard-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ucard-tile{height:238px;position:relative;display:block;overflow:hidden;background:#5d6871;text-decoration:none;color:white;box-shadow:0 3px 14px rgba(31,40,48,.12);transition:transform .22s,box-shadow .22s}
+.ucard-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ucard-tile-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,25,32,.08) 10%,rgba(18,25,32,.78) 100%)}
+.ucard-tile-copy{position:absolute;left:20px;right:16px;bottom:19px;display:flex;flex-direction:column;align-items:flex-start}
+.ucard-tile-copy strong{font:600 21px/1.2 Arial,sans-serif;color:#fff;text-transform:lowercase;margin-bottom:8px}
+.ucard-tile-copy small{font:12px/1.5 Arial,sans-serif;color:rgba(255,255,255,.86);min-height:36px}
+.ucard-tile-copy b{font:600 10px/1.4 Arial,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.08em;margin-top:12px}
+.ucard-tile:hover{transform:translateY(-4px);box-shadow:0 9px 22px rgba(31,40,48,.18)}
+.ucard-tile:hover img{transform:scale(1.06)}
+#about,#skills,#experience,#projects,#education,#contact{width:min(980px,calc(100% - 36px));margin:0 auto;padding:52px 0;background:transparent;border:0}
+#skills,#projects{border-top:1px solid var(--ucard-line);border-bottom:1px solid var(--ucard-line);background:transparent}
+.section-head{gap:14px;margin-bottom:27px}
+.section-num{color:var(--ucard-accent)}
+h2{font:600 28px/1.2 Arial,sans-serif;letter-spacing:-.5px;color:#343a40}
+.section-line{background:var(--ucard-line)}
+.about-grid,.contact-inner{gap:44px}
+.info-list,.skill-group,.exp-content,.project-card,.edu-card,.contact-status{background:#fff;border:1px solid var(--ucard-line);border-radius:2px;box-shadow:none}
+.exp-content{border-left:2px solid var(--ucard-accent)}
+.project-card:hover{box-shadow:0 7px 20px rgba(0,0,0,.07)}
+#contact{border-top:1px solid var(--ucard-line)}
+.ucard-message{background:#fff;border:1px solid var(--ucard-line);padding:25px;margin-bottom:28px}
+.ucard-message h3{font:600 21px Arial,sans-serif;margin:0 0 20px;text-transform:capitalize}
+.ucard-message form{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.ucard-message label{font:600 10px Arial,sans-serif;color:#747d84;text-transform:uppercase;letter-spacing:.08em;align-self:end}
+.ucard-message input,.ucard-message textarea{width:100%;min-width:0;border:1px solid #e1e5e8;background:#fafbfc;border-radius:0;padding:11px 12px;font:13px Arial,sans-serif;color:#343a40;outline:none}
+.ucard-message input:focus,.ucard-message textarea:focus{border-color:#9caab4;background:#fff}
+.ucard-message textarea,.ucard-message label[for=ucard-message]{grid-column:1/-1}
+.ucard-message button{justify-self:start;grid-column:1/-1;border:0;background:var(--ucard-accent);color:#fff;padding:12px 20px;font:600 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.ucard-message button:hover{background:#ce4c4c}
+footer{background:transparent;border-top:1px solid var(--ucard-line);font:11px Arial,sans-serif}
+@media(max-width:850px){.ucard-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ucard-tile{height:220px}}
+@media(max-width:520px){#hero.ucard-home{margin-top:30px}.ucard-avatar{width:104px;height:104px}.ucard-profile h1{font-size:28px}.ucard-tiles{gap:10px}.ucard-tile{height:190px}.ucard-tile-copy{left:13px;right:10px;bottom:13px}.ucard-tile-copy strong{font-size:18px}.ucard-tile-copy small{font-size:11px}.ucard-message form{grid-template-columns:1fr}.ucard-message textarea,.ucard-message label[for=ucard-message]{grid-column:1}.section-head{gap:10px}h2{font-size:25px}}
