@@ -1188,3 +1188,38 @@ body:not(.admin-page) .ucard-home-contact a{color:#65786a}
   body:not(.admin-page) .ucard-tile{height:145px;min-height:145px}
   body:not(.admin-page) .ucard-tile-copy strong{font-size:18px}
 }
+
+/* Editorial uCard palette: cool paper, ink, and restrained cobalt/coral. */
+:root{--ucard-ink:#252d38;--ucard-muted:#727b86;--ucard-accent:#355f91;--ucard-line:#dce1e6}
+body:not(.admin-page){background:#e9edf1;color:var(--ucard-ink)}
+body:not(.admin-page) #hero.ucard-home{background:#e9edf1}
+.ucard-kicker{color:#647487}.ucard-profile h1{color:#252d38}.ucard-tagline{color:#687482}
+.ucard-social a{color:#405c7d;border-color:#cbd4df}.ucard-social a:hover{background:#355f91;color:#fff}
+.ucard-tile{border-radius:0;box-shadow:0 7px 20px rgba(31,43,58,.12)}
+.ucard-tile:before{border-top-color:#f7f8f9!important}
+.ucard-tile-copy strong{font-family:Georgia,serif;font-weight:400}
+.ucard-home-contact-panel{background:#f8f9fa!important;border-color:#dce1e6!important;box-shadow:0 8px 26px rgba(31,43,58,.06)!important}
+.ucard-contact-kicker{color:#788493}.ucard-home-contact-copy h2{color:#252d38}.ucard-home-contact-copy p{color:#687482}
+.ucard-contact-details a{color:#355f91;border-color:#cbd5e0}.ucard-form-row label{color:#687482}
+.ucard-form-row input,.ucard-form-row textarea{background:#fff;border-color:#d9dfe6;color:#252d38}
+.ucard-home-form button{background:#355f91}.ucard-home-form button:hover{background:#294b75}
+.ucard-home-contact{color:#788493}.ucard-home-contact a{color:#355f91!important;border-color:#cbd5e0!important}
+.ucard-overlay{background:rgba(25,34,46,.68)}.ucard-overlay-paper{background:#f8f9fa}
+.ucard-overlay-paper:before{border-right-color:#e3e7ec}
+.ucard-close{background:#f1f3f5;color:#40536a;border-color:#d4dbe3}
+.ucard-close:hover{background:#e5ebf2;color:#253d5b}
+.ucard-panel-content section+section{border-top-color:#dce1e6}
+.ucard-panel-content .section-head h2{color:#252d38}.ucard-panel-content .section-num{color:#b45f55}
+.ucard-panel-content .section-line{background:#dce1e6}
+.ucard-panel-content p,.ucard-panel-content li{color:#56616e}
+.ucard-panel-content .info-list{background:#fff;border-color:#dce1e6}
+.ucard-panel-content .skill-group,.ucard-panel-content .exp-content,.ucard-panel-content .project-card,.ucard-panel-content .edu-card{background:#fff;border-color:#dce1e6}
+.ucard-panel-content .exp-content{border-left-color:#b45f55}
+.ucard-panel-content .project-card:hover{border-color:#8ca5c3}
+.ucard-panel-content #ucard-contact-form button{background:#355f91}
+.ucard-panel-content #ucard-contact-form button:hover{background:#294b75}
+.ucard-panel-content .writing-intro{background:#fff;border-color:#dce1e6}
+.ucard-panel-content .writing-contact{color:#355f91;border-color:#b9c9dc}
+.ucard-resume-download{display:inline-flex;margin:0 42px 10px;padding:11px 16px;border:1px solid #355f91;color:#355f91;text-decoration:none;font:600 11px Arial,sans-serif}
+.ucard-resume-download:hover{background:#355f91;color:#fff}
+@media(max-width:680px){.ucard-resume-download{margin:0 20px 10px}}
