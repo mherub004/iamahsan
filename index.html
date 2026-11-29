@@ -42,7 +42,7 @@
     <p class="ucard-kicker">IT SYSTEMS · CLOUD · DATA SCIENCE</p>
     <h1>Mherub Ahsan</h1>
     <p class="ucard-tagline">I keep systems running — and build what comes next.</p>
-    <div class="ucard-social"><a href="https://www.linkedin.com/in/mherub-ahsan-27967b117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/mherub004" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><a href="mailto:mherub.diu.cse@gmail.com" aria-label="Email">✉</a></div>
+    <div class="ucard-social"><a href="https://www.linkedin.com/in/mherub-ahsan-27967b117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/mherub004" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><button type="button" data-panel="contact" aria-label="Contact">✉</button></div>
   </div>
   <div class="ucard-tiles" aria-label="Explore Mherub's profile">
     <button class="ucard-tile ucard-about" type="button" data-panel="about"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>about me</strong><small>Get to know the person behind the systems.</small><b>View More&nbsp; ↗</b></span></button>
@@ -50,33 +50,6 @@
     <button class="ucard-tile ucard-portfolio" type="button" data-panel="portfolio"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>portfolio</strong><small>Experiments in infrastructure, AI and data.</small><b>View More&nbsp; ↗</b></span></button>
     <button class="ucard-tile ucard-blog" type="button" data-panel="blog"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>writing</strong><small>Notes, ideas and things worth thinking about.</small><b>View More&nbsp; ↗</b></span></button>
   </div>
-  <section class="ucard-home-contact-panel" aria-label="Contact Mherub">
-    <div class="ucard-home-contact-copy">
-      <span class="ucard-contact-kicker">HAVE A PROJECT OR OPPORTUNITY?</span>
-      <h2>Drop me a line.</h2>
-      <p>Based in Erlangen, Germany. Open to conversations about IT, cloud engineering, infrastructure and practical AI.</p>
-      <div class="ucard-contact-details">
-        <a href="mailto:mherub.diu.cse@gmail.com">mherub.diu.cse@gmail.com</a>
-        <a href="https://linkedin.com/in/mherub-ahsan-27967b117/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="cv/Mherub_Ahsan_CV.pdf" download="Mherub_Ahsan_CV.pdf" data-cv>Download CV ↓</a>
-        <a href="https://card.iamahsan.org/" target="_blank" rel="noopener noreferrer">Digital business card ↗</a>
-        <a href="https://card.iamahsan.org/mherub-ahsan.vcf" download="Mherub-Ahsan.vcf">Save contact ↓</a>
-      </div>
-    </div>
-    <form class="ucard-home-form" data-home-contact-form>
-      <div class="ucard-form-row">
-        <label for="home-name">Name</label><input id="home-name" name="name" autocomplete="name" required>
-      </div>
-      <div class="ucard-form-row">
-        <label for="home-email">Email</label><input id="home-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="ucard-form-row ucard-form-message">
-        <label for="home-message">Message</label><textarea id="home-message" name="message" rows="3" required></textarea>
-      </div>
-      <div class="ucard-honeypot" aria-hidden="true"><label for="home-website">Leave this empty</label><input id="home-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button type="submit">Send message&nbsp; ↗</button>
-    </form>
-  </section>
   <div class="ucard-home-contact"><span>© <span id="home-year">2026</span> Mherub Ahsan</span><span>Erlangen, Germany</span><a href="admin.html">Admin</a></div>
 </section>
 <div class="ucard-overlay" id="ucard-overlay" aria-hidden="true"><div class="ucard-overlay-paper"><button class="ucard-close" type="button" aria-label="Close section">× <span>Back to home</span></button><div class="ucard-panel-content" id="ucard-panel-content"></div></div></div>
@@ -435,6 +408,15 @@
         </div>
       </div>
 
+      <div class="digital-card-contact">
+        <span class="digital-card-kicker">DIGITAL BUSINESS CARD</span>
+        <p>Save my contact details or open my digital card.</p>
+        <div class="digital-card-actions">
+          <a class="digital-card-primary" href="https://card.iamahsan.org/" target="_blank" rel="noopener noreferrer">Open digital card ↗</a>
+          <a class="digital-card-download" href="https://card.iamahsan.org/mherub-ahsan.vcf" download="Mherub-Ahsan.vcf">Download vCard ↓</a>
+        </div>
+        <img class="digital-card-contact-qr" src="https://card.iamahsan.org/assets/card-qr.svg" alt="QR code for digital business card">
+      </div>
       <div class="contact-status">
         <div class="status-head">// current_status.json</div>
         <div class="status-item">
@@ -476,7 +458,7 @@
 
 <script>
 (() => {
-  const groups = { about: ["about", "skills"], resume: ["experience", "education"], portfolio: ["projects"], blog: ["blog"] };
+  const groups = { about: ["about", "skills"], resume: ["experience", "education"], portfolio: ["projects"], blog: ["blog"], contact: ["contact"] };
   const overlay = document.getElementById("ucard-overlay");
   const panel = document.getElementById("ucard-panel-content");
   const close = overlay.querySelector(".ucard-close");
@@ -500,7 +482,7 @@
       download.textContent = "Download complete CV (PDF) ↓";
       panel.prepend(download);
     }
-    overlay.classList.add("is-open");
+    overlay.classList.remove("is-folding");\n    void overlay.offsetWidth;\n    overlay.classList.add("is-open", "is-folding");
     overlay.setAttribute("aria-hidden", "false");
     document.body.classList.add("ucard-panel-open");
     panel.scrollTop = 0;
@@ -512,7 +494,7 @@
       if (marker && marker.parentNode) marker.parentNode.insertBefore(section, marker.nextSibling);
     });
     panel.replaceChildren();
-    overlay.classList.remove("is-open");
+    overlay.classList.remove("is-open", "is-folding");
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("ucard-panel-open");
     const previous = document.querySelector('[data-panel="' + (overlay.dataset.activePanel || "") + '"]');
