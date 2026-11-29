@@ -42,7 +42,7 @@
     <p class="ucard-kicker">IT SYSTEMS · CLOUD · DATA SCIENCE</p>
     <h1>Mherub Ahsan</h1>
     <p class="ucard-tagline">I keep systems running — and build what comes next.</p>
-    <div class="ucard-social"><a href="https://www.linkedin.com/in/mherub-ahsan-27967b117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/mherub004" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><button type="button" data-panel="contact" aria-label="Contact">✉</button></div>
+    <div class="ucard-social"><a href="https://www.linkedin.com/in/mherub-ahsan-27967b117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/mherub004" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><a href="#contact" aria-label="Contact">✉</a></div>
   </div>
   <div class="ucard-tiles" aria-label="Explore Mherub's profile">
     <button class="ucard-tile ucard-about" type="button" data-panel="about"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>about me</strong><small>Get to know the person behind the systems.</small><b>View More&nbsp; ↗</b></span></button>
@@ -50,7 +50,6 @@
     <button class="ucard-tile ucard-portfolio" type="button" data-panel="portfolio"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>portfolio</strong><small>Experiments in infrastructure, AI and data.</small><b>View More&nbsp; ↗</b></span></button>
     <button class="ucard-tile ucard-blog" type="button" data-panel="blog"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>writing</strong><small>Notes, ideas and things worth thinking about.</small><b>View More&nbsp; ↗</b></span></button>
   </div>
-  <div class="ucard-home-contact"><span>© <span id="home-year">2026</span> Mherub Ahsan</span><span>Erlangen, Germany</span><button type="button" data-panel="contact">Contact ↗</button><a href="admin.html">Admin</a></div>
 </section>
 <div class="ucard-overlay" id="ucard-overlay" aria-hidden="true"><div class="ucard-overlay-paper"><button class="ucard-close" type="button" aria-label="Close section">× <span>Back to home</span></button><div class="ucard-panel-content" id="ucard-panel-content"></div></div></div>
 
@@ -349,7 +348,7 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" data-panel-section="contact">
+<section id="contact">
   <div class="container">
     <div class="section-head fade-in">
       <span class="section-num">06.</span>
@@ -470,7 +469,7 @@
 
 <script>
 (() => {
-  const groups = { about: ["about"], resume: ["skills", "experience", "education"], portfolio: ["projects"], blog: ["blog"], contact: ["contact"] };
+  const groups = { about: ["about"], resume: ["skills", "experience", "education"], portfolio: ["projects"], blog: ["blog"] };
   const overlay = document.getElementById("ucard-overlay");
   const panel = document.getElementById("ucard-panel-content");
   const close = overlay.querySelector(".ucard-close");
@@ -546,7 +545,6 @@
   wireMailForm(document.getElementById('ucard-contact-form'));
   wireMailForm(document.querySelector('[data-home-contact-form]'));
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('home-year').textContent = new Date().getFullYear();
   // ---- Editable content (content.json, managed from admin.html) ----
   function setRich(el, text) {
     // supports **bold** only; everything else is plain text (no innerHTML => no injection)
