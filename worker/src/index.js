@@ -217,6 +217,7 @@ export default {
       else if (pathname === "/admin/delete-cv"    && method === "DELETE") response = await handleDeleteCv(request, env);
       else if (pathname === "/admin/cv-status"    && method === "GET")    response = await handleCvStatus(request, env);
       else if (pathname === "/admin/debug-gh"     && method === "GET")    response = await handleDebug(request, env);
+      else if (env.ASSETS) response = await env.ASSETS.fetch(request);
       else response = new Response("Not found", { status: 404 });
 
       return addCors(response);
