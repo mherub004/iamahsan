@@ -35,55 +35,19 @@
   <button class="nav-mobile-toggle" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false">☰</button>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-eyebrow" data-content="hero.eyebrow">Available for full-time roles worldwide</div>
-      <h1>Mherub<br><span class="accent">Ahsan</span></h1>
-      <div class="hero-title-sub" data-content="hero.subtitle">IT systems. Cloud curiosity. Practical AI.</div>
-      <p class="hero-desc" data-content="hero.desc">I keep enterprise IT running and build what comes next. An IT System Administrator supporting 150–500 users, and an M.Sc. Data Science student at FAU Erlangen — connecting reliable infrastructure with cloud engineering and AI.</p>
-      <div class="hero-btns">
-        <a href="#contact" class="btn-primary">Get in touch</a>
-        <a href="#experience" class="btn-secondary">View experience</a>
-        <a href="cv/Mherub_Ahsan_CV.pdf" download="Mherub_Ahsan_CV.pdf" class="btn-cv" data-cv>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Download CV
-        </a>
-      </div>
-      <div class="stats-row">
-        <div class="stat">
-          <div class="stat-num">2+</div>
-          <div class="stat-lbl">years in IT admin</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">500</div>
-          <div class="stat-lbl">users supported</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">20+</div>
-          <div class="stat-lbl">tools & technologies</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">MSc</div>
-          <div class="stat-lbl">Data Science FAU</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-showcase fade-in">
-      <div class="showcase-image">
-        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85" alt="Close-up abstract technology circuit board" loading="eager">
-        <div class="image-caption"><span>FIELD NOTES / 2026</span><strong>Curiosity, built into systems.</strong></div>
-      </div>
-      <div class="showcase-meta"><span class="showcase-mark">MA</span><span><strong>Mherub Ahsan</strong><small>IT · Cloud · Data Science</small></span><span class="showcase-online">AVAILABLE</span></div>
-      <div class="quick-nav" aria-label="Explore the portfolio">
-        <a class="quick-tile tile-about" href="#about"><span>01 / PROFILE</span><strong>About me</strong><i>↗</i></a>
-        <a class="quick-tile tile-resume" href="#experience"><span>02 / JOURNEY</span><strong>Resume</strong><i>↗</i></a>
-        <a class="quick-tile tile-work" href="#projects"><span>03 / SELECTED</span><strong>Portfolio</strong><i>↗</i></a>
-        <a class="quick-tile tile-contact" href="#contact"><span>04 / SAY HELLO</span><strong>Contact</strong><i>↗</i></a>
-      </div>
-    </div>
+<!-- uCard-style profile landing -->
+<section id="hero" class="ucard-home">
+  <div class="ucard-profile">
+    <div class="ucard-avatar"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=640&q=85" alt="Abstract close-up of a technology circuit board"></div>
+    <h1>Mherub Ahsan</h1>
+    <p class="ucard-tagline">I am an IT systems administrator &amp; Data Science student.</p>
+    <div class="ucard-social"><a href="https://www.linkedin.com/in/mherub-ahsan-27967b117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/mherub004" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><a href="mailto:mherub.diu.cse@gmail.com" aria-label="Email">✉</a></div>
+  </div>
+  <div class="ucard-tiles" aria-label="Explore">
+    <a class="ucard-tile ucard-about" href="#about"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>about me</strong><small>Get to know about me and more.</small><b>View More&nbsp; ↗</b></span></a>
+    <a class="ucard-tile ucard-resume" href="#experience"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>resume</strong><small>Learn more about my studies and work.</small><b>View More&nbsp; ↗</b></span></a>
+    <a class="ucard-tile ucard-portfolio" href="#projects"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>portfolio</strong><small>Find out what I have built so far.</small><b>View More&nbsp; ↗</b></span></a>
+    <a class="ucard-tile ucard-blog" href="#contact"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>contact</strong><small>Sometimes the best things start with a hello.</small><b>View More&nbsp; ↗</b></span></a>
   </div>
 </section>
 
@@ -412,6 +376,15 @@
       <div class="section-line"></div>
     </div>
     <div class="contact-inner fade-in">
+      <div class="ucard-message">
+        <h3>Drop me a line</h3>
+        <form id="ucard-contact-form">
+          <label for="ucard-name">Name</label><input id="ucard-name" name="name" autocomplete="name" required>
+          <label for="ucard-email">Email</label><input id="ucard-email" name="email" type="email" autocomplete="email" required>
+          <label for="ucard-message">Message</label><textarea id="ucard-message" name="message" rows="5" required></textarea>
+          <button type="submit">Send message&nbsp; ↗</button>
+        </form>
+      </div>
       <div class="contact-text">
         <h3 data-content="contact.heading">Good work starts with a conversation.</h3>
         <p data-content="contact.text">Looking for someone who understands the systems people depend on — and is curious about what comes next? I’m exploring full-time opportunities in IT, Cloud/DevOps, and Data Engineering. Open to international teams and relocation. Let’s talk.</p>
@@ -494,6 +467,14 @@
 </footer>
 
 <script>
+  const contactForm = document.getElementById('ucard-contact-form');
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const subject = encodeURIComponent('Website message from ' + data.get('name'));
+    const body = encodeURIComponent('Name: ' + data.get('name') + '\\nEmail: ' + data.get('email') + '\\n\\n' + data.get('message'));
+    window.location.href = 'mailto:mherub.diu.cse@gmail.com?subject=' + subject + '&body=' + body;
+  });
   document.getElementById('year').textContent = new Date().getFullYear();
   const menu = document.querySelector('.nav-mobile-toggle');
   const links = document.getElementById('navlinks');
