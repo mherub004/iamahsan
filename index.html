@@ -38,7 +38,7 @@
 <!-- uCard-inspired landing: profile header + four folded-paper section cards -->
 <section id="hero" class="ucard-home">
   <div class="ucard-profile">
-    <div class="ucard-avatar"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=720&q=88" alt="Close-up of a circuit board and electronic components"></div>
+    <div class="ucard-avatar ucard-monogram" aria-label="Mherub Ahsan">MA</div>
     <p class="ucard-kicker">IT SYSTEMS · CLOUD · DATA SCIENCE</p>
     <h1>Mherub Ahsan</h1>
     <p class="ucard-tagline">I keep systems running — and build what comes next.</p>
@@ -363,7 +363,12 @@
           <label for="ucard-name">Name</label><input id="ucard-name" name="name" autocomplete="name" required>
           <label for="ucard-email">Email</label><input id="ucard-email" name="email" type="email" autocomplete="email" required>
           <label for="ucard-message">Message</label><textarea id="ucard-message" name="message" rows="5" required></textarea>
-          <button type="submit">Send message&nbsp; ↗</button>
+          <fieldset class="contact-method">
+            <legend>Send your message via</legend>
+            <label><input type="radio" name="contact-method" value="email" checked> Email</label>
+            <label><input type="radio" name="contact-method" value="whatsapp"> WhatsApp</label>
+          </fieldset>
+          <button type="submit">Continue&nbsp; ↗</button>
         </form>
       </div>
       <div class="contact-text">
@@ -458,7 +463,7 @@
 
 <script>
 (() => {
-  const groups = { about: ["about", "skills"], resume: ["experience", "education"], portfolio: ["projects"], blog: ["blog"], contact: ["contact"] };
+  const groups = { about: ["about"], resume: ["skills", "experience", "education"], portfolio: ["projects"], blog: ["blog"], contact: ["contact"] };
   const overlay = document.getElementById("ucard-overlay");
   const panel = document.getElementById("ucard-panel-content");
   const close = overlay.querySelector(".ucard-close");
@@ -519,9 +524,16 @@
       event.preventDefault();
       const data = new FormData(form);
       if (String(data.get('website') || '').trim()) return;
-      const subject = encodeURIComponent('Website message from ' + data.get('name'));
-      const body = encodeURIComponent('Name: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\n\n' + data.get('message'));
-      window.location.href = 'mailto:mherub.diu.cse@gmail.com?subject=' + subject + '&body=' + body;
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      const bodyText = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      if (data.get('contact-method') === 'whatsapp') {
+        window.location.href = 'https://wa.me/4915566041586?text=' + encodeURIComponent(bodyText);
+      } else {
+        const subject = encodeURIComponent('Website message from ' + name);
+        window.location.href = 'mailto:mherub.diu.cse@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(bodyText);
+      }
     });
   }
   wireMailForm(document.getElementById('ucard-contact-form'));
