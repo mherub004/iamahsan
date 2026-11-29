@@ -1223,3 +1223,30 @@ body:not(.admin-page) #hero.ucard-home{background:#e9edf1}
 .ucard-resume-download{display:inline-flex;margin:0 42px 10px;padding:11px 16px;border:1px solid #355f91;color:#355f91;text-decoration:none;font:600 11px Arial,sans-serif}
 .ucard-resume-download:hover{background:#355f91;color:#fff}
 @media(max-width:680px){.ucard-resume-download{margin:0 20px 10px}}
+
+/* Resume document viewer */
+.resume-viewer{margin:0 0 42px;background:#fff;border:1px solid #d8d6d0;box-shadow:0 12px 35px rgba(27,35,43,.08)}
+.resume-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;border-bottom:1px solid #e6e3dd}
+.resume-eyebrow,.writing-overline{font:600 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.16em;color:#8a7767}
+.resume-viewer-head h3{margin:5px 0 0;font:400 22px/1.25 Georgia,serif;color:#28313b}
+.resume-open{display:inline-block;padding:10px 15px;border:1px solid #465d70;color:#344b5e;text-decoration:none;font-size:12px;white-space:nowrap}
+.resume-open:hover{background:#344b5e;color:#fff}
+.resume-pdf{display:block;width:100%;height:min(78vh,980px);min-height:580px;border:0;background:#e8e7e3}
+.resume-fallback{margin:0;padding:13px 22px;font-size:12px;color:#6b7075}
+.resume-fallback a{color:#344b5e}
+@media(max-width:680px){.resume-viewer-head{align-items:flex-start;padding:17px;flex-direction:column}.resume-pdf{height:72vh;min-height:500px}}
+/* Writing page: quiet editorial typography and generous whitespace */
+.writing-lead{max-width:760px;margin:12px 0 48px;padding:0 0 34px;border-bottom:1px solid #d9d6d0}
+.writing-lead h3{max-width:650px;margin:13px 0 16px;font:400 clamp(30px,5vw,52px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:#28313b}
+.writing-lead>p:last-child{max-width:650px;font:400 16px/1.85 Georgia,serif;color:#60666c}
+.writing-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 52px}
+.writing-topic{padding:24px 0 27px;border-bottom:1px solid #dedbd5}
+.writing-topic>span{font:500 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;color:#9a6b55}
+.writing-topic h4{margin:10px 0 8px;font:400 24px/1.2 Georgia,'Times New Roman',serif;color:#28313b}
+.writing-topic p{max-width:440px;margin:0;font:400 14px/1.8 Inter,Arial,sans-serif;color:#656b70}
+.writing-note{display:flex;gap:18px;align-items:flex-start;max-width:720px;margin:45px 0 28px}
+.writing-note-mark{font:400 62px/.8 Georgia,serif;color:#a87860}
+.writing-note p{margin:0;font:italic 22px/1.5 Georgia,serif;color:#46515b}
+.writing-contact{display:inline-block;margin:10px 0 20px;padding:12px 0;border-bottom:1px solid #a87860;color:#465d70;text-decoration:none;font:500 12px/1.5 'JetBrains Mono',monospace}
+.writing-contact:hover{color:#a05f48;border-color:#a05f48}
+@media(max-width:680px){.writing-topics{grid-template-columns:1fr;gap:0}.writing-lead{margin-bottom:28px}.writing-note p{font-size:19px}}
