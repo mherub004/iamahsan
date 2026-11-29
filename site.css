@@ -1250,3 +1250,131 @@ body:not(.admin-page) #hero.ucard-home{background:#e9edf1}
 .writing-contact{display:inline-block;margin:10px 0 20px;padding:12px 0;border-bottom:1px solid #a87860;color:#465d70;text-decoration:none;font:500 12px/1.5 'JetBrains Mono',monospace}
 .writing-contact:hover{color:#a05f48;border-color:#a05f48}
 @media(max-width:680px){.writing-topics{grid-template-columns:1fr;gap:0}.writing-lead{margin-bottom:28px}.writing-note p{font-size:19px}}
+
+
+/* 2026 responsive fit + digital contact card: one consistent ink / paper / blue / terracotta palette */
+:root{
+ --ucard-paper:#f2f1ec;
+ --ucard-paper-light:#fbfaf7;
+ --ucard-ink:#202a35;
+ --ucard-muted:#687583;
+ --ucard-blue:#315f8a;
+ --ucard-blue-deep:#254b70;
+ --ucard-rust:#b76550;
+ --ucard-rule:#d9dfe4;
+}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body:not(.admin-page){background:var(--ucard-paper);color:var(--ucard-ink)}
+/* This is a focused, folded-card homepage; the old full-width nav duplicated the section tiles. */
+body:not(.admin-page)>nav{display:none}
+body:not(.admin-page) #hero.ucard-home{
+ width:100%;max-width:none;min-height:100svh;height:auto;margin:0;
+ padding:clamp(22px,4.2vh,48px) clamp(14px,3vw,34px) 24px;
+ gap:clamp(15px,2.4vh,25px);justify-content:flex-start;
+ background:var(--ucard-paper);
+}
+body:not(.admin-page) .ucard-profile{width:100%;margin:0}
+.ucard-avatar{width:clamp(68px,8vw,100px);height:clamp(68px,8vw,100px);margin-bottom:10px}
+.ucard-profile h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin:0 0 7px}
+.ucard-kicker{font-size:clamp(8px,.8vw,10px);letter-spacing:.16em;color:var(--ucard-blue)}
+.ucard-tagline{font-size:clamp(12px,1.25vw,16px);line-height:1.5;color:var(--ucard-muted)}
+.ucard-social{margin-top:11px;gap:8px}
+.ucard-social a{width:30px;height:30px;border-color:#c8d2dc;color:var(--ucard-blue)}
+body:not(.admin-page) .ucard-tiles{width:min(100%,1080px);grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,14px)}
+body:not(.admin-page) .ucard-tile{width:100%;height:clamp(132px,19vw,210px);min-height:0;border-radius:2px;box-shadow:0 5px 16px rgba(32,42,53,.12)}
+body:not(.admin-page) .ucard-tile-copy{left:clamp(10px,1.3vw,18px);right:10px;bottom:clamp(10px,1.3vw,18px)}
+body:not(.admin-page) .ucard-tile-copy strong{font-size:clamp(17px,2.1vw,25px);line-height:1.1}
+body:not(.admin-page) .ucard-tile-copy small{font-size:clamp(9px,.85vw,11px);line-height:1.4}
+body:not(.admin-page) .ucard-tile-copy b{font-size:9px}
+.ucard-digital-card{
+ width:min(100%,1080px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:24px;padding:clamp(15px,2vw,24px) clamp(16px,2.4vw,30px);
+ background:var(--ucard-paper-light);border:1px solid var(--ucard-rule);
+ box-shadow:0 5px 18px rgba(32,42,53,.045)
+}
+.digital-card-kicker{font:600 9px/1.5 var(--mono);letter-spacing:.14em;color:var(--ucard-rust)}
+.digital-card-copy h2{margin:5px 0 5px;font:400 clamp(21px,2.5vw,29px)/1.2 Georgia,serif;color:var(--ucard-ink)}
+.digital-card-copy p{max-width:620px;font:13px/1.6 var(--sans);color:var(--ucard-muted)}
+.digital-card-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.digital-card-actions a{display:inline-flex;min-height:38px;align-items:center;justify-content:center;padding:0 13px;text-decoration:none;font:600 10px var(--mono);letter-spacing:.02em}
+.digital-card-primary{background:var(--ucard-blue);border:1px solid var(--ucard-blue);color:#fff}
+.digital-card-primary:hover{background:var(--ucard-blue-deep)}
+.digital-card-download{border:1px solid #aebdca;color:var(--ucard-blue)}
+.digital-card-download:hover{background:#edf2f6}
+.digital-card-qr{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ucard-muted);text-decoration:none;font:8px var(--mono);letter-spacing:.12em}
+.digital-card-qr img{display:block;width:clamp(68px,8vw,92px);height:auto;padding:5px;background:white;border:1px solid var(--ucard-rule)}
+body:not(.admin-page) .ucard-home-contact-panel{width:min(100%,1080px);gap:clamp(16px,3vw,38px);padding:clamp(15px,2vw,24px);grid-template-columns:.85fr 1.15fr}
+.ucard-home-contact-copy h2{color:var(--ucard-ink)}
+.ucard-home-contact-copy p{color:var(--ucard-muted)}
+.ucard-contact-details a{color:var(--ucard-blue);border-color:#cbd6df}
+.ucard-form-row input,.ucard-form-row textarea{border-radius:0;background:#fff;border-color:var(--ucard-rule);color:var(--ucard-ink);font-size:13px}
+.ucard-home-form button{background:var(--ucard-blue);color:white}
+.ucard-home-form button:hover{background:var(--ucard-blue-deep)}
+body:not(.admin-page) .ucard-home-contact{width:min(100%,1080px);flex-wrap:wrap}
+.ucard-overlay{padding:clamp(0px,2vw,24px);overflow:hidden}
+.ucard-overlay-paper{width:min(100%,1100px);height: min(94svh,1000px);max-height:100svh;display:flex;flex-direction:column}
+.ucard-panel-content{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
+.ucard-panel-content .container{width:100%;max-width:900px;padding-inline:clamp(16px,4vw,42px)}
+.ucard-panel-content .section-head h2{font-size:clamp(25px,3.2vw,38px)}
+.ucard-panel-content .about-grid,.ucard-panel-content .contact-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.ucard-panel-content .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ucard-panel-content .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ucard-panel-content .exp-item{grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:20px}
+.ucard-panel-content .resume-pdf{height:68svh;min-height:360px;max-height:760px}
+.ucard-close{z-index:10}
+@media(max-width:900px){
+ body:not(.admin-page) #hero.ucard-home{padding:24px 18px 20px;gap:16px}
+ body:not(.admin-page) .ucard-tiles{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+ body:not(.admin-page) .ucard-tile{height:clamp(140px,22vw,190px)}
+ .ucard-digital-card,body:not(.admin-page) .ucard-home-contact-panel{width:min(100%,760px)}
+ .ucard-panel-content .container{padding-inline:24px}
+}
+@media(max-width:640px){
+ body:not(.admin-page) #hero.ucard-home{padding:18px 12px 18px;gap:13px}
+ .ucard-avatar{width:66px;height:66px}
+ .ucard-profile h1{font-size:30px}
+ .ucard-tagline{font-size:12px}
+ body:not(.admin-page) .ucard-tiles{gap:8px}
+ body:not(.admin-page) .ucard-tile{height:clamp(128px,38vw,168px)}
+ body:not(.admin-page) .ucard-tile-copy strong{font-size:clamp(16px,5vw,20px)}
+ body:not(.admin-page) .ucard-tile-copy small{font-size:9px}
+ .ucard-digital-card{grid-template-columns:minmax(0,1fr) 68px;gap:10px;padding:13px}
+ .digital-card-copy h2{font-size:21px}
+ .digital-card-copy p{font-size:11px;line-height:1.45}
+ .digital-card-actions{gap:7px;margin-top:9px}
+ .digital-card-actions a{min-height:35px;padding:0 9px;font-size:9px}
+ .digital-card-qr img{width:62px}
+ body:not(.admin-page) .ucard-home-contact-panel{grid-template-columns:1fr;gap:15px;padding:15px}
+ .ucard-home-contact-copy h2{font-size:23px}
+ .ucard-home-contact-copy p{font-size:12px}
+ .ucard-contact-details{flex-direction:row;flex-wrap:wrap;gap:7px 12px}
+ .ucard-contact-details a{font-size:10px}
+ .ucard-home-form{grid-template-columns:1fr 1fr;gap:8px}
+ .ucard-form-row input,.ucard-form-row textarea{padding:9px;font-size:12px}
+ .ucard-form-message{grid-column:1/-1}
+ .ucard-home-form button{grid-column:1/-1}
+ .ucard-overlay{padding:0}
+ .ucard-overlay-paper{width:100%;height:100svh;max-height:100svh}
+ .ucard-panel-content .container{padding-inline:16px}
+ .ucard-panel-content .about-grid,.ucard-panel-content .contact-inner,.ucard-panel-content .skills-grid,.ucard-panel-content .projects-grid{grid-template-columns:1fr}
+ .ucard-panel-content .exp-item{grid-template-columns:1fr;gap:7px}
+ .ucard-panel-content .resume-pdf{height:62svh;min-height:320px}
+ .ucard-close{top:8px;right:9px;padding:7px 10px}
+}
+@media(max-width:380px){
+ body:not(.admin-page) #hero.ucard-home{padding-inline:9px}
+ body:not(.admin-page) .ucard-tile{height:126px}
+ .ucard-digital-card{grid-template-columns:minmax(0,1fr) 58px;padding:11px}
+ .digital-card-qr img{width:54px}
+ .digital-card-actions a{font-size:8px;padding-inline:7px}
+ .ucard-home-form{grid-template-columns:1fr}
+ .ucard-form-message{grid-column:1}
+}
+@media(orientation:landscape) and (max-height:600px){
+ body:not(.admin-page) #hero.ucard-home{padding-block:12px;gap:10px}
+ .ucard-avatar{width:52px;height:52px}
+ body:not(.admin-page) .ucard-tile{height:116px}
+ .ucard-digital-card{padding:10px 16px}
+ body:not(.admin-page) .ucard-home-contact-panel{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.ucard-overlay-paper,.ucard-tile{transition:none!important}}
