@@ -1023,3 +1023,84 @@ h2{font:600 28px/1.2 Arial,sans-serif;letter-spacing:-.5px;color:#343a40}
 footer{background:transparent;border-top:1px solid var(--ucard-line);font:11px Arial,sans-serif}
 @media(max-width:850px){.ucard-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ucard-tile{height:220px}}
 @media(max-width:520px){#hero.ucard-home{margin-top:30px}.ucard-avatar{width:104px;height:104px}.ucard-profile h1{font-size:28px}.ucard-tiles{gap:10px}.ucard-tile{height:190px}.ucard-tile-copy{left:13px;right:10px;bottom:13px}.ucard-tile-copy strong{font-size:18px}.ucard-tile-copy small{font-size:11px}.ucard-message form{grid-template-columns:1fr}.ucard-message textarea,.ucard-message label[for=ucard-message]{grid-column:1}.section-head{gap:10px}h2{font-size:25px}}
+
+/* uCard-inspired folded profile and animated paper panels */
+body:not(.admin-page){background:#e9e8e1;color:#303a36}
+body:not(.admin-page) nav{display:none!important}
+body:not(.admin-page) #hero.ucard-home{min-height:100vh;padding:46px 24px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;border:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.92),transparent 58%),linear-gradient(135deg,#eeeee8 0%,#e4e6df 100%)}
+.ucard-profile{text-align:center;width:min(100%,650px)}
+.ucard-avatar{width:116px;height:116px;margin:0 auto 17px;border-radius:50%;padding:5px;background:#fff;box-shadow:0 7px 24px rgba(37,49,42,.16)}
+.ucard-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ucard-kicker{font:10px/1.5 var(--mono);letter-spacing:.18em;color:#738078;margin:0 0 7px}
+.ucard-profile h1{font:normal clamp(40px,6vw,58px)/1.08 Georgia,serif;letter-spacing:-.045em;color:#29342e;margin:0 0 8px}
+.ucard-tagline{font:italic 17px/1.5 Georgia,serif;color:#68736c;margin:0 0 15px}
+.ucard-social{display:flex;justify-content:center;gap:9px}
+.ucard-social a{width:31px;height:31px;display:grid;place-items:center;border:1px solid #cbd0c8;border-radius:50%;color:#52645a;text-decoration:none;font:11px var(--mono);transition:.2s}
+.ucard-social a:hover{background:#52645a;color:white;transform:translateY(-2px)}
+.ucard-tiles{width:min(100%,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;perspective:1200px}
+.ucard-tile{position:relative;display:block;overflow:hidden;min-height:190px;border:0;border-radius:2px;padding:0;text-align:left;cursor:pointer;background:#65736a;box-shadow:0 5px 14px rgba(38,49,42,.15),0 1px 2px rgba(38,49,42,.12);transition:transform .35s,box-shadow .35s;isolation:isolate}
+.ucard-tile:after{content:"";position:absolute;right:0;top:0;width:0;height:0;border-style:solid;border-width:0 34px 34px 0;border-color:transparent rgba(255,255,255,.8) transparent transparent;filter:drop-shadow(-2px 2px 2px rgba(0,0,0,.14));z-index:3}
+.ucard-tile:hover{transform:translateY(-5px) rotateX(1deg);box-shadow:0 15px 25px rgba(38,49,42,.2)}
+.ucard-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s;z-index:-2}
+.ucard-tile:hover img{transform:scale(1.055)}
+.ucard-tile-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,30,25,.82),rgba(18,30,25,.2));z-index:-1}
+.ucard-tile-copy{position:absolute;left:25px;right:22px;bottom:22px;color:white;display:flex;flex-direction:column;align-items:flex-start}
+.ucard-tile-copy strong{font:normal 27px/1.15 Georgia,serif;letter-spacing:-.02em;text-transform:lowercase}
+.ucard-tile-copy small{font:12px/1.5 var(--sans);color:rgba(255,255,255,.84);margin:5px 0 10px}
+.ucard-tile-copy b{font:10px var(--mono);font-weight:500;letter-spacing:.04em;color:#e8e5d8}
+.ucard-home-contact{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;font:10px var(--mono);color:#748078}
+.ucard-home-contact a{color:#435c4d;text-decoration:none;border-bottom:1px solid #b5c0b5;padding-bottom:2px}
+.ucard-home-contact a:hover{color:#a45e40}
+.ucard-overlay{position:fixed;inset:0;z-index:999;background:rgba(28,37,32,.58);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:3.5vh 18px;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.ucard-overlay.is-open{opacity:1;visibility:visible}
+.ucard-overlay-paper{position:relative;width:min(100%,1040px);height:min(92vh,900px);overflow:hidden;background:#fbfaf5;box-shadow:0 25px 80px rgba(0,0,0,.3);transform:translateY(18px) scale(.985);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ucard-overlay.is-open .ucard-overlay-paper{transform:translateY(0) scale(1)}
+.ucard-overlay-paper:before{content:"";position:absolute;right:0;top:0;width:0;height:0;border-style:solid;border-width:0 54px 54px 0;border-color:transparent #e5e4db transparent transparent;z-index:4;filter:drop-shadow(-2px 2px 2px rgba(0,0,0,.08));pointer-events:none}
+.ucard-panel-content{height:100%;overflow:auto;overscroll-behavior:contain;padding:60px 0 36px}
+.ucard-panel-content section{display:block!important;position:relative;padding:26px 0 38px;border:0;background:transparent}
+.ucard-panel-content section+section{border-top:1px solid #e6e3d9}
+.ucard-panel-content .container{max-width:860px;padding:0 42px}
+.ucard-close{position:absolute;top:15px;right:20px;z-index:5;border:1px solid #d6d7ce;background:#f7f6f0;color:#58665d;padding:8px 12px;font:10px var(--mono);cursor:pointer}
+.ucard-close span{margin-left:6px}
+.ucard-close:hover{background:#e7ebe4;color:#26382d}
+.ucard-panel-content .section-head{margin-bottom:28px}
+.ucard-panel-content .section-head h2{font:normal 34px/1.2 Georgia,serif;letter-spacing:-.03em;color:#293a30}
+.ucard-panel-content .section-num{color:#a46b4f}
+.ucard-panel-content .section-line{background:#c9d0c7}
+.ucard-panel-content p,.ucard-panel-content li{color:#56625a}
+.ucard-panel-content .about-grid{grid-template-columns:1.15fr .85fr;gap:40px}
+.ucard-panel-content .info-list{background:#f2f1e9;border:1px solid #e1e0d6;padding:15px 18px}
+.ucard-panel-content .info-list li{border-bottom-color:#dedfd5}
+.ucard-panel-content .skill-group,.ucard-panel-content .exp-item,.ucard-panel-content .project-card{background:#f5f4ed;border-color:#e2e1d7}
+.ucard-panel-content .project-card{box-shadow:0 3px 12px rgba(45,55,47,.05)}
+.ucard-panel-content .project-card:hover{border-color:#aab8a9}
+.ucard-panel-content .exp-item{border-left-color:#8b9b8c}
+.ucard-panel-content .contact-inner{grid-template-columns:1fr 1fr}
+.ucard-panel-content .contact-status{grid-column:1/-1}
+.ucard-panel-content #ucard-contact-form input,.ucard-panel-content #ucard-contact-form textarea{background:#fff;border:1px solid #d9ddd5;color:#303a36;padding:11px}
+.ucard-panel-content #ucard-contact-form button{background:#435e4d;color:white;border:0;padding:12px 20px;cursor:pointer}
+.ucard-panel-content #ucard-contact-form button:hover{background:#304b3b}
+.ucard-panel-content .writing-intro{max-width:700px;padding:25px;background:#f2f1e9;border:1px solid #e2e1d7}
+.ucard-panel-content .writing-contact{display:inline-block;margin-top:12px;color:#435e4d;font:11px var(--mono);text-decoration:none;border-bottom:1px solid #aeb9ae;padding-bottom:3px}
+body:not(.ucard-panel-open)>section:not(#hero),body:not(.ucard-panel-open)>footer{display:none!important}
+body.ucard-panel-open{overflow:hidden}
+@media(max-width:680px){
+ body:not(.admin-page) #hero.ucard-home{padding:28px 16px 22px;gap:22px}
+ .ucard-avatar{width:94px;height:94px;margin-bottom:12px}
+ .ucard-profile h1{font-size:42px}
+ .ucard-tagline{font-size:15px}
+ .ucard-tiles{gap:10px}
+ .ucard-tile{min-height:155px}
+ .ucard-tile-copy{left:15px;right:12px;bottom:15px}
+ .ucard-tile-copy strong{font-size:23px}
+ .ucard-tile-copy small{font-size:10px}
+ .ucard-home-contact{gap:12px;font-size:9px}
+ .ucard-overlay{padding:0}
+ .ucard-overlay-paper{height:100dvh;width:100%}
+ .ucard-panel-content{padding-top:58px}
+ .ucard-panel-content .container{padding:0 20px}
+ .ucard-panel-content .about-grid,.ucard-panel-content .contact-inner{grid-template-columns:1fr}
+ .ucard-panel-content .section-head h2{font-size:29px}
+ .ucard-close{top:10px;right:12px}
+}
+@media(max-width:380px){.ucard-tile{min-height:140px}.ucard-tile-copy strong{font-size:20px}.ucard-tile-copy small{font-size:9px}}
