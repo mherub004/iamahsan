@@ -926,6 +926,9 @@ nav{display:none!important}
 }
 .ucard-home-contact a,.ucard-home-contact button{border:0;background:none;color:var(--accent);font:inherit;text-decoration:none;cursor:pointer}
 .ucard-home-contact a:hover,.ucard-home-contact button:hover{color:var(--pink)}
+/* Sections stay off-canvas until their matching paper panel is opened. */
+body > section[data-panel-section]{display:none}
+
 /* Folded-paper panel: the cover stays still; the paper opens above it. */
 .ucard-overlay{
  position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;
