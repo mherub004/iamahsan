@@ -35,24 +35,27 @@
   <button class="nav-mobile-toggle" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false">☰</button>
 </nav>
 
-<!-- uCard-style profile landing -->
+<!-- uCard-inspired landing: profile header + four folded-paper section cards -->
 <section id="hero" class="ucard-home">
   <div class="ucard-profile">
-    <div class="ucard-avatar"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=640&q=85" alt="Abstract close-up of a technology circuit board"></div>
+    <div class="ucard-avatar"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=720&q=88" alt="Close-up of a circuit board and electronic components"></div>
+    <p class="ucard-kicker">IT SYSTEMS · CLOUD · DATA SCIENCE</p>
     <h1>Mherub Ahsan</h1>
-    <p class="ucard-tagline">I am an IT systems administrator &amp; Data Science student.</p>
+    <p class="ucard-tagline">I keep systems running — and build what comes next.</p>
     <div class="ucard-social"><a href="https://www.linkedin.com/in/mherub-ahsan-27967b117/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://github.com/mherub004" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a><a href="mailto:mherub.diu.cse@gmail.com" aria-label="Email">✉</a></div>
   </div>
-  <div class="ucard-tiles" aria-label="Explore">
-    <a class="ucard-tile ucard-about" href="#about"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>about me</strong><small>Get to know about me and more.</small><b>View More&nbsp; ↗</b></span></a>
-    <a class="ucard-tile ucard-resume" href="#experience"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>resume</strong><small>Learn more about my studies and work.</small><b>View More&nbsp; ↗</b></span></a>
-    <a class="ucard-tile ucard-portfolio" href="#projects"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>portfolio</strong><small>Find out what I have built so far.</small><b>View More&nbsp; ↗</b></span></a>
-    <a class="ucard-tile ucard-blog" href="#contact"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>contact</strong><small>Sometimes the best things start with a hello.</small><b>View More&nbsp; ↗</b></span></a>
+  <div class="ucard-tiles" aria-label="Explore Mherub's profile">
+    <button class="ucard-tile ucard-about" type="button" data-panel="about"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>about me</strong><small>Get to know the person behind the systems.</small><b>View More&nbsp; ↗</b></span></button>
+    <button class="ucard-tile ucard-resume" type="button" data-panel="resume"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>resume</strong><small>Experience, education and the tools I use.</small><b>View More&nbsp; ↗</b></span></button>
+    <button class="ucard-tile ucard-portfolio" type="button" data-panel="portfolio"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>portfolio</strong><small>Experiments in infrastructure, AI and data.</small><b>View More&nbsp; ↗</b></span></button>
+    <button class="ucard-tile ucard-blog" type="button" data-panel="blog"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85" alt="" loading="lazy"><span class="ucard-tile-shade"></span><span class="ucard-tile-copy"><strong>writing</strong><small>Notes, ideas and things worth thinking about.</small><b>View More&nbsp; ↗</b></span></button>
   </div>
+  <div class="ucard-home-contact"><span>Based in Erlangen, Germany</span><a href="mailto:mherub.diu.cse@gmail.com">Get in touch ↗</a><a href="cv/Mherub_Ahsan_CV.pdf" download="Mherub_Ahsan_CV.pdf" data-cv>Download CV ↓</a></div>
 </section>
+<div class="ucard-overlay" id="ucard-overlay" aria-hidden="true"><div class="ucard-overlay-paper"><button class="ucard-close" type="button" aria-label="Close section">× <span>Back to home</span></button><div class="ucard-panel-content" id="ucard-panel-content"></div></div></div>
 
 <!-- ABOUT -->
-<section id="about">
+<section id="about" data-panel-section="about">
   <div class="container">
     <div class="section-head fade-in">
       <span class="section-num">01.</span>
@@ -82,7 +85,7 @@
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
+<section id="skills" data-panel-section="about">
   <div class="container">
     <div class="section-head fade-in">
       <span class="section-num">02.</span>
@@ -163,7 +166,7 @@
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience">
+<section id="experience" data-panel-section="resume">
   <div class="container">
     <div class="section-head fade-in">
       <span class="section-num">03.</span>
@@ -230,7 +233,7 @@
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" data-panel-section="portfolio">
   <div class="container">
     <div class="section-head fade-in">
       <span class="section-num">04.</span>
@@ -343,7 +346,7 @@
 </section>
 
 <!-- EDUCATION -->
-<section id="education">
+<section id="education" data-panel-section="resume">
   <div class="container">
     <div class="section-head fade-in">
       <span class="section-num">05.</span>
@@ -367,8 +370,11 @@
   </div>
 </section>
 
+<!-- WRITING -->
+<section id="blog" data-panel-section="blog"><div class="container"><div class="section-head"><span class="section-num">05.</span><h2>Writing &amp; notes</h2><div class="section-line"></div></div><div class="writing-intro"><p class="section-intro">A place for longer thoughts beyond a CV — technology, systems, AI, history, and the ideas that make me curious.</p><p>I'm preparing this section for essays and notes. There are no published posts here yet, so I won't fill it with placeholder articles.</p><a class="writing-contact" href="mailto:mherub.diu.cse@gmail.com?subject=About%20your%20writing">Suggest a topic or say hello ↗</a></div></div></section>
+
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" data-panel-section="contact">
   <div class="container">
     <div class="section-head fade-in">
       <span class="section-num">06.</span>
@@ -465,6 +471,20 @@
 <footer>
   built by <span>Mherub Ahsan</span> · Erlangen, Germany · <span id="year">2026</span> · <a href="admin.html">admin</a>
 </footer>
+
+<script>
+(() => {
+ const groups={about:['about','skills'],resume:['experience','education'],portfolio:['projects'],blog:['blog'],contact:['contact']};
+ const overlay=document.getElementById('ucard-overlay'),panel=document.getElementById('ucard-panel-content'),close=overlay.querySelector('.ucard-close');
+ const sections=[...document.querySelectorAll('[data-panel-section]')],anchors=new Map();
+ sections.forEach(section=>{const marker=document.createComment('restore-'+section.id);section.parentNode.insertBefore(marker,section);anchors.set(section,marker);});
+ function openPanel(name){if(!groups[name])return;panel.replaceChildren();groups[name].forEach(group=>sections.filter(s=>s.dataset.panelSection===group).forEach(s=>panel.appendChild(s)));overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('ucard-panel-open');close.focus();panel.scrollTop=0;}
+ function closePanel(){sections.forEach(section=>{const marker=anchors.get(section);if(marker&&marker.parentNode)marker.parentNode.insertBefore(section,marker.nextSibling);});overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('ucard-panel-open');panel.replaceChildren();document.querySelector('.ucard-tile')?.focus();}
+ document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel)));
+ close.addEventListener('click',closePanel);overlay.addEventListener('click',e=>{if(e.target===overlay)closePanel();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))closePanel();});
+})();
+</script>
 
 <script>
   const contactForm = document.getElementById('ucard-contact-form');
