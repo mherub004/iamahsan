@@ -484,7 +484,7 @@
     const keys = groups[name];
     if (!keys) return;
     panel.replaceChildren();
-    keys.forEach(key => sections.filter(section => section.dataset.panelSection === key).forEach(section => panel.appendChild(section)));
+    keys.forEach(key => sections.filter(section => section.id === key || section.dataset.panelSection === key).forEach(section => panel.appendChild(section)));
     if (name === "resume") {
       const download = document.createElement("a");
       download.className = "ucard-resume-download";
