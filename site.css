@@ -1061,3 +1061,124 @@ body.ucard-panel-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* uCard reference alignment: clean white canvas, compact profile, image-led tiles,
+   a visible contact area below the tiles, and one readable footer. */
+:root{
+  --bg:#ffffff;
+  --bg2:#f7f8f8;
+  --bg3:#ffffff;
+  --bg4:#f0f3f3;
+  --border:#e2e7e7;
+  --border2:#cbd4d4;
+  --accent:#168b83;
+  --accent2:#126f69;
+  --pink:#168b83;
+  --green:#34856e;
+  --green-dim:#eaf4ef;
+  --amber:#98723c;
+  --amber-dim:#f6f0e5;
+  --text:#30383b;
+  --text2:#687477;
+  --text3:#929c9e;
+  --radius:2px;
+  --radius-lg:2px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:#fff;color:var(--text);font:15px/1.7 "Open Sans",Arial,sans-serif}
+#hero.ucard-home{
+  min-height:0;height:auto;padding:54px 28px 34px;gap:28px;
+  background:#fff;justify-content:flex-start;
+}
+.ucard-profile{width:min(100%,1000px)}
+.ucard-avatar{width:112px;height:112px;margin-bottom:17px;border:4px solid #f1f4f4;box-shadow:none}
+.ucard-monogram{background:#168b83;color:#fff;font:400 34px/1 Georgia,serif}
+.ucard-kicker{color:#168b83;font-size:10px;letter-spacing:.16em}
+.ucard-profile h1{font:400 clamp(38px,5vw,52px)/1.08 Georgia,"Times New Roman",serif;color:#30383b}
+.ucard-tagline{font:italic 16px/1.55 Georgia,"Times New Roman",serif;color:#788386}
+.ucard-social{margin-top:15px;gap:9px}
+.ucard-social a,.ucard-social button{
+  width:34px;height:34px;border:1px solid #dfe6e6;border-radius:50%;
+  background:#fff;color:#168b83;font:500 11px Arial,sans-serif
+}
+.ucard-social a:hover,.ucard-social button:hover{background:#168b83;border-color:#168b83;color:#fff}
+.ucard-tiles{width:min(100%,1000px);gap:14px}
+.ucard-tile{height:220px;border-radius:2px;box-shadow:none;background:#dfe5e5}
+.ucard-tile:hover{transform:translateY(-3px);box-shadow:0 7px 18px rgba(34,54,56,.12)}
+.ucard-tile-shade{background:linear-gradient(180deg,rgba(13,25,27,.02) 10%,rgba(13,25,27,.68) 100%)}
+.ucard-tile-copy strong{font:400 25px/1.1 Georgia,"Times New Roman",serif;text-transform:lowercase}
+.ucard-tile-copy small{font:12px/1.45 Arial,sans-serif}
+.ucard-tile-copy b{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.04em}
+.ucard-tile:focus-visible,.ucard-social a:focus-visible,.ucard-social button:focus-visible{outline:3px solid #168b83;outline-offset:3px}
+
+/* Contact is part of the landing page, as in the supplied uCard reference. */
+body > section[data-panel-section]{display:none}
+body > #contact{display:block;padding:48px 0 42px;background:#f8f9f9;border-top:1px solid #e6ebeb}
+#contact .container{width:min(100% - 48px,1000px);margin:0 auto}
+#contact .section-head{margin-bottom:26px}
+#contact .section-num{color:#168b83}
+#contact .section-head h2{font:400 32px/1.2 Georgia,"Times New Roman",serif;color:#30383b}
+#contact .section-line{background:#dfe6e6}
+#contact .contact-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 34px;align-items:start}
+#contact .ucard-message h3,#contact .contact-text h3{font:400 25px/1.25 Georgia,"Times New Roman",serif;color:#30383b;margin:0 0 15px}
+#contact .ucard-message form{display:grid;gap:8px}
+#contact .ucard-message label{font:600 10px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#697779}
+#contact .ucard-message input:not([type=radio]),#contact .ucard-message textarea{
+  width:100%;padding:11px 12px;border:1px solid #dce3e3;border-radius:2px;
+  background:#fff;color:#30383b;font:14px/1.5 Arial,sans-serif;box-shadow:none
+}
+#contact .ucard-message input:focus,#contact .ucard-message textarea:focus{outline:2px solid rgba(22,139,131,.18);border-color:#168b83}
+#contact .ucard-message button{justify-self:start;margin-top:5px;padding:10px 20px;border:1px solid #168b83;border-radius:2px;background:#168b83;color:#fff;font:600 11px Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+#contact .ucard-message button:hover{background:#126f69}
+#contact .contact-method{display:flex;flex-wrap:wrap;gap:10px 18px;margin:6px 0;padding:10px 12px;border:1px solid #e2e7e7}
+#contact .contact-method legend{padding:0 5px;font:600 9px Arial,sans-serif;color:#7a8789;text-transform:uppercase;letter-spacing:.06em}
+#contact .contact-method label{display:flex;align-items:center;gap:6px;font:12px Arial,sans-serif;letter-spacing:0;text-transform:none;color:#596669}
+#contact .contact-method input{accent-color:#168b83}
+#contact .contact-text p{font:14px/1.75 Arial,sans-serif;color:#687477;margin:0 0 18px}
+#contact .contact-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#contact .contact-link{padding:10px 12px;border:1px solid #e2e7e7;border-radius:2px;background:#fff;gap:10px}
+#contact .contact-link:hover{border-color:#168b83}
+#contact .contact-link-icon{font-size:16px;width:20px}
+#contact .contact-link-label{font:600 9px Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:#899496}
+#contact .contact-link-val{font:12px/1.45 Arial,sans-serif;color:#30383b}
+#contact .digital-card-contact{grid-column:1;padding:16px 140px 16px 18px;min-height:120px;position:relative;background:#fff;border:1px solid #e2e7e7}
+#contact .digital-card-kicker{font:600 9px Arial,sans-serif;letter-spacing:.12em;color:#168b83}
+#contact .digital-card-contact p{font:13px Arial,sans-serif;color:#687477}
+#contact .digital-card-actions{display:flex;flex-wrap:wrap;gap:8px}
+#contact .digital-card-actions a{padding:8px 11px;border:1px solid #dce3e3;color:#168b83;font:600 10px Arial,sans-serif;text-decoration:none}
+#contact .digital-card-actions .digital-card-primary{background:#168b83;border-color:#168b83;color:#fff}
+#contact .digital-card-contact-qr{position:absolute;right:16px;top:15px;width:88px;height:88px;background:#fff;padding:3px;border:1px solid #e2e7e7}
+#contact .contact-status{grid-column:2;padding:17px 19px;background:#fff;border:1px solid #e2e7e7}
+#contact .status-head{font:600 9px Arial,sans-serif;letter-spacing:.1em;color:#168b83}
+#contact .status-item{font:12px Arial,sans-serif;padding:9px 0}
+footer{
+  display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;
+  padding:23px 20px;background:#fff;border-top:1px solid #e2e7e7;
+  color:#788386;font:13px/1.6 Arial,sans-serif;letter-spacing:.01em
+}
+footer a{color:#168b83;text-decoration:none;border-bottom:1px solid #b8d7d4}
+footer a:hover{color:#126f69}
+.ucard-overlay-paper{background:#fff;border:1px solid #e2e7e7}
+.ucard-close{font:12px Arial,sans-serif;border-radius:2px}
+@media(max-width:850px){
+  #hero.ucard-home{padding:42px 20px 30px}
+  .ucard-tiles{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
+  .ucard-tile{height:205px}
+  #contact .contact-inner{grid-template-columns:1fr 1fr;gap:20px}
+}
+@media(max-width:560px){
+  #hero.ucard-home{padding:34px 16px 25px;gap:23px}
+  .ucard-avatar{width:92px;height:92px}
+  .ucard-tiles{gap:10px}
+  .ucard-tile{height:165px}
+  .ucard-tile-copy strong{font-size:21px}
+  #contact{padding:34px 0 30px}
+  #contact .container{width:calc(100% - 32px)}
+  #contact .contact-inner{grid-template-columns:1fr;gap:24px}
+  #contact .digital-card-contact,#contact .contact-status{grid-column:1}
+  #contact .contact-links{grid-template-columns:1fr}
+  #contact .digital-card-contact{padding:15px 112px 15px 14px}
+  #contact .digital-card-contact-qr{right:12px;top:15px;width:78px;height:78px}
+  footer{padding:19px 14px;font-size:12px}
+}
