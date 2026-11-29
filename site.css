@@ -1445,3 +1445,79 @@ body:not(.admin-page) #hero.ucard-home{background:var(--ucard-paper)}
  .writing-lead{margin-bottom:20px}
  .writing-note p{font-size:19px}
 }
+
+
+/* Homepage refinement: follow the original uCard rhythm, not stacked dashboard cards. */
+body:not(.admin-page) #hero.ucard-home{
+  width:100%;min-height:100svh;height:auto;margin:0 auto;
+  padding:34px 22px 22px;gap:20px;justify-content:flex-start;
+  background:#f7f7f5;
+}
+body:not(.admin-page) .ucard-profile,
+body:not(.admin-page) .ucard-tiles,
+body:not(.admin-page) .ucard-home-contact-panel,
+body:not(.admin-page) .ucard-home-contact{
+  width:min(100%,960px);max-width:960px;margin-left:auto;margin-right:auto;
+}
+body:not(.admin-page) .ucard-profile{margin-bottom:0}
+.ucard-avatar{width:78px;height:78px;margin-bottom:10px;box-shadow:0 3px 14px rgba(0,0,0,.12)}
+.ucard-profile h1{font-size:clamp(34px,4vw,44px);letter-spacing:-.035em;font-weight:400}
+.ucard-kicker{font-size:9px;letter-spacing:.17em}
+.ucard-tagline{font:italic 14px/1.5 Georgia,serif;color:#626873}
+.ucard-social{margin-top:10px}
+body:not(.admin-page) .ucard-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+body:not(.admin-page) .ucard-tile{
+  height:182px;min-height:0;border:0;border-radius:0;
+  box-shadow:0 3px 10px rgba(20,25,35,.12);overflow:hidden
+}
+body:not(.admin-page) .ucard-tile img{transition:transform .55s ease}
+body:not(.admin-page) .ucard-tile:hover img{transform:scale(1.045)}
+.ucard-tile-shade{background:linear-gradient(0deg,rgba(8,12,20,.72),rgba(8,12,20,.08) 78%)}
+.ucard-tile-copy{left:16px;right:13px;bottom:15px}
+.ucard-tile-copy strong{font:400 23px/1.1 Georgia,serif}
+.ucard-tile-copy small{font:11px/1.45 Arial,sans-serif}
+.ucard-tile-copy b{font:600 9px/1.4 var(--mono);letter-spacing:.08em}
+
+/* Contact is one continuous uCard-style section; the business card is a link, not a fifth card. */
+body:not(.admin-page) .ucard-home-contact-panel{
+  display:grid;grid-template-columns:.82fr 1.18fr;gap:42px;
+  padding:24px 20px 18px;background:transparent!important;
+  border:0!important;border-top:1px solid #d9dce2!important;
+  box-shadow:none!important;border-radius:0
+}
+.ucard-home-contact-copy h2{font:400 30px/1.15 Georgia,serif;letter-spacing:-.025em}
+.ucard-home-contact-copy p{max-width:290px;font:13px/1.65 Arial,sans-serif}
+.ucard-contact-kicker{font:600 9px/1.5 var(--mono);letter-spacing:.14em;color:#737b86}
+.ucard-contact-details{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:18px}
+.ucard-contact-details a{padding:0;border:0!important;font:11px/1.5 Arial,sans-serif;color:#244de6}
+.ucard-home-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-content:start}
+.ucard-form-row label{display:block;margin:0 0 5px;font:600 9px/1.4 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#69717d}
+.ucard-form-row input,.ucard-form-row textarea{
+  width:100%;min-height:39px;padding:9px 10px;border:1px solid #d9dce2;
+  border-radius:0;background:#fff;color:#17191d;font:13px Arial,sans-serif
+}
+.ucard-form-row textarea{min-height:82px;resize:vertical}
+.ucard-form-message{grid-column:1/-1}
+.ucard-home-form button{
+  justify-self:start;min-height:38px;padding:0 17px;border:0;border-radius:0;
+  background:#244de6;color:#fff;font:600 10px var(--mono);letter-spacing:.04em
+}
+.ucard-home-contact{padding-top:10px!important;border-top:1px solid #e0e2e6}
+.ucard-home-contact a{border:0!important}
+@media(max-width:760px){
+ body:not(.admin-page) #hero.ucard-home{padding:25px 16px 18px;gap:17px}
+ body:not(.admin-page) .ucard-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body:not(.admin-page) .ucard-tile{height:170px}
+ body:not(.admin-page) .ucard-home-contact-panel{grid-template-columns:1fr;gap:18px;padding:20px 4px 12px}
+ .ucard-home-contact-copy p{max-width:520px}
+ .ucard-contact-details{flex-direction:row;flex-wrap:wrap;gap:8px 16px}
+}
+@media(max-width:420px){
+ body:not(.admin-page) #hero.ucard-home{padding:20px 12px 14px;gap:14px}
+ body:not(.admin-page) .ucard-tile{height:145px}
+ .ucard-tile-copy{left:11px;right:9px;bottom:11px}
+ .ucard-tile-copy strong{font-size:19px}
+ .ucard-tile-copy small{font-size:9px}
+ .ucard-home-form{grid-template-columns:1fr}
+ .ucard-form-message{grid-column:1}
+}
