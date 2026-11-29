@@ -443,15 +443,55 @@
 
 <script>
 (() => {
- const groups={about:['about','skills'],resume:['experience','education'],portfolio:['projects'],blog:['blog'],contact:['contact']};
- const overlay=document.getElementById('ucard-overlay'),panel=document.getElementById('ucard-panel-content'),close=overlay.querySelector('.ucard-close');
- const sections=[...document.querySelectorAll('[data-panel-section]')],anchors=new Map();
- sections.forEach(section=>{const marker=document.createComment('restore-'+section.id);section.parentNode.insertBefore(marker,section);anchors.set(section,marker);});
- function openPanel(name){if(!groups[name])return;panel.replaceChildren();groups[name].forEach(group=>sections.filter(s=>s.dataset.panelSection===group).forEach(s=>panel.appendChild(s)));overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('ucard-panel-open');close.focus();panel.scrollTop=0;}
- function closePanel(){sections.forEach(section=>{const marker=anchors.get(section);if(marker&&marker.parentNode)marker.parentNode.insertBefore(section,marker.nextSibling);});overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('ucard-panel-open');panel.replaceChildren();document.querySelector('.ucard-tile')?.focus();}
- document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>openPanel(button.dataset.panel)));
- close.addEventListener('click',closePanel);overlay.addEventListener('click',e=>{if(e.target===overlay)closePanel();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))closePanel();});
+  const groups = { about: ["about", "skills"], resume: ["experience", "education"], portfolio: ["projects"], blog: ["blog"] };
+  const overlay = document.getElementById("ucard-overlay");
+  const panel = document.getElementById("ucard-panel-content");
+  const close = overlay.querySelector(".ucard-close");
+  const sections = [...document.querySelectorAll("[data-panel-section]")];
+  const anchors = new Map();
+  sections.forEach(section => {
+    const marker = document.createComment("restore-" + section.id);
+    section.parentNode.insertBefore(marker, section);
+    anchors.set(section, marker);
+  });
+  function openPanel(name) {
+    const keys = groups[name];
+    if (!keys) return;
+    panel.replaceChildren();
+    keys.forEach(key => sections.filter(section => section.dataset.panelSection === key).forEach(section => panel.appendChild(section)));
+    if (name === "resume") {
+      const download = document.createElement("a");
+      download.className = "ucard-resume-download";
+      download.href = "cv/Mherub_Ahsan_CV.pdf";
+      download.download = "Mherub_Ahsan_CV.pdf";
+      download.textContent = "Download complete CV (PDF) ↓";
+      panel.prepend(download);
+    }
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("ucard-panel-open");
+    panel.scrollTop = 0;
+    close.focus();
+  }
+  function closePanel() {
+    sections.forEach(section => {
+      const marker = anchors.get(section);
+      if (marker && marker.parentNode) marker.parentNode.insertBefore(section, marker.nextSibling);
+    });
+    panel.replaceChildren();
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("ucard-panel-open");
+    const previous = document.querySelector('[data-panel="' + (overlay.dataset.activePanel || "") + '"]');
+    (previous || document.querySelector(".ucard-tile"))?.focus();
+  }
+  document.querySelectorAll("[data-panel]").forEach(button => button.addEventListener("click", () => {
+    overlay.dataset.activePanel = button.dataset.panel;
+    openPanel(button.dataset.panel);
+  }));
+  close.addEventListener("click", closePanel);
+  overlay.addEventListener("click", event => { if (event.target === overlay) closePanel(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && overlay.classList.contains("is-open")) closePanel(); });
 })();
 </script>
 
@@ -509,11 +549,6 @@
     });
   });
 
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      closeMenu();
-    });
-  });
 </script>
 </body>
 </html>
