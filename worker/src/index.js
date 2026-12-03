@@ -56,6 +56,7 @@ function json(data, status = 200) {
 }
 
 async function requireAuth(request, env) {
+  if (typeof env.JWT_SECRET !== "string" || env.JWT_SECRET.length < 32) return "Authentication is not configured";
   const auth  = request.headers.get("Authorization") || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!token) return "Missing token";
@@ -139,6 +140,10 @@ async function bufferToB64(buffer) {
 // ── Route handlers ───────────────────────────────────────────────────────────
 
 async function handleAuth(request, env) {
+  if (typeof env.ADMIN_PASSWORD !== "string" || env.ADMIN_PASSWORD.length < 12 ||
+      typeof env.JWT_SECRET !== "string" || env.JWT_SECRET.length < 32) {
+    return json({ error: "auth_not_configured" }, 503);
+  }
   const raw = await request.text();
   if (raw.length > 2048) return json({ error: "Request too large" }, 413);
   let body;
