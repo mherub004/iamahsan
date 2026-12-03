@@ -21,6 +21,11 @@ jobs:
         run: npm install
         working-directory: worker
 
+      - name: Deploy website Worker and static assets
+        run: ./worker/node_modules/.bin/wrangler deploy --config wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
       - name: Deploy worker code
         run: npx wrangler deploy
         working-directory: worker
