@@ -210,7 +210,11 @@ function addCors(response) {
 export default {
   async fetch(request, env) {
     try {
-      const { pathname } = new URL(request.url);
+      const requestUrl = new URL(request.url);
+      if (requestUrl.hostname !== "iamahsan.org" && requestUrl.hostname !== "localhost" && requestUrl.hostname !== "127.0.0.1") {
+        return new Response("Not found", { status: 404 });
+      }
+      const { pathname } = requestUrl;
       const method = request.method;
 
       if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
