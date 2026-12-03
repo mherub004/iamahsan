@@ -1,0 +1,37 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+private/
+credentials/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Cloud provider credentials
+.aws/
+.azure/
+.gcloud/
+
+# Local tooling and state
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+*.tfstate
+*.tfstate.backup
+
+# Local logs, caches and dependencies
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+.venv/
+venv/
+__pycache__/
