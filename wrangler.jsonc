@@ -4,6 +4,8 @@
   "account_id": "4f1b4e86acbe9b77219449ce6f88f008",
   "main": "worker/src/index.js",
   "compatibility_date": "2026-11-29",
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
