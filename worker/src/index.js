@@ -16,6 +16,16 @@ async function importKey(secret) {
   );
 }
 
+function constantTimeEqual(a, b) {
+  const x = new TextEncoder().encode(typeof a === "string" ? a : "");
+  const y = new TextEncoder().encode(typeof b === "string" ? b : "");
+  let mismatch = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    mismatch |= (x[i] || 0) ^ (y[i] || 0);
+  }
+  return mismatch === 0;
+}
+
 async function signToken(payload, secret) {
   const key = await importKey(secret);
   const sig  = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
@@ -28,8 +38,10 @@ async function verifyToken(token, secret) {
   const payload = atob(token.slice(0, dot));
   const sigB64  = token.slice(dot + 1);
   const key     = await importKey(secret);
-  const expected = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
-  if (sigB64 !== btoa(String.fromCharCode(...new Uint8Array(expected)))) throw new Error("invalid signature");
+  let signature;
+  try { signature = Uint8Array.from(atob(sigB64), c => c.charCodeAt(0)); }
+  catch { throw new Error("invalid signature"); }
+  if (!(await crypto.subtle.verify("HMAC", key, signature, new TextEncoder().encode(payload)))) throw new Error("invalid signature");
   const parsed = JSON.parse(payload);
   if (Date.now() > parsed.exp) throw new Error("token expired");
   return parsed;
@@ -39,11 +51,12 @@ async function verifyToken(token, secret) {
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
-    status, headers: { "Content-Type": "application/json" }
+    status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
   });
 }
 
 async function requireAuth(request, env) {
+  if (typeof env.JWT_SECRET !== "string" || env.JWT_SECRET.length < 32) return "Authentication is not configured";
   const auth  = request.headers.get("Authorization") || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!token) return "Missing token";
@@ -127,13 +140,21 @@ async function bufferToB64(buffer) {
 // ── Route handlers ───────────────────────────────────────────────────────────
 
 async function handleAuth(request, env) {
+  if (typeof env.ADMIN_PASSWORD !== "string" || env.ADMIN_PASSWORD.length < 12 ||
+      typeof env.JWT_SECRET !== "string" || env.JWT_SECRET.length < 32) {
+    return json({ error: "auth_not_configured" }, 503);
+  }
+  const raw = await request.text();
+  if (raw.length > 2048) return json({ error: "Request too large" }, 413);
   let body;
-  try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
-  if (!body.password || body.password !== env.ADMIN_PASSWORD) {
+  try { body = JSON.parse(raw); } catch { return json({ error: "Invalid JSON" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      typeof body.password !== "string" || body.password.length > 1024 ||
+      !constantTimeEqual(body.password, env.ADMIN_PASSWORD || "")) {
     return json({ error: "Invalid password" }, 401);
   }
   const payload = JSON.stringify({ sub: "admin", exp: Date.now() + 8 * 3600 * 1000 });
-  const token   = await signToken(payload, env.JWT_SECRET);
+  const token = await signToken(payload, env.JWT_SECRET);
   return json({ token });
 }
 
@@ -172,22 +193,6 @@ async function handleCvStatus(request, env) {
   return json({ exists: sha !== null });
 }
 
-async function handleDebug(request, env) {
-  const tok = ghToken(env);
-  const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/cv/Mherub_Ahsan_CV.pdf?ref=${BRANCH}`, {
-    headers: GH_HEADERS(env),
-    cf: { cacheEverything: false }
-  });
-  const body = await r.text();
-  return json({
-    token_length: tok.length,
-    token_prefix: tok.slice(0, 12),
-    github_status: r.status,
-    github_content_type: r.headers.get("content-type"),
-    github_body: body.slice(0, 500)
-  });
-}
-
 // ── Main ─────────────────────────────────────────────────────────────────────
 
 const CORS = {
@@ -205,7 +210,11 @@ function addCors(response) {
 export default {
   async fetch(request, env) {
     try {
-      const { pathname } = new URL(request.url);
+      const requestUrl = new URL(request.url);
+      if (requestUrl.hostname !== "iamahsan.org" && requestUrl.hostname !== "localhost" && requestUrl.hostname !== "127.0.0.1") {
+        return new Response("Not found", { status: 404 });
+      }
+      const { pathname } = requestUrl;
       const method = request.method;
 
       if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -216,7 +225,6 @@ export default {
       else if (pathname === "/admin/upload-cv"    && method === "POST")   response = await handleUploadCv(request, env);
       else if (pathname === "/admin/delete-cv"    && method === "DELETE") response = await handleDeleteCv(request, env);
       else if (pathname === "/admin/cv-status"    && method === "GET")    response = await handleCvStatus(request, env);
-      else if (pathname === "/admin/debug-gh"     && method === "GET")    response = await handleDebug(request, env);
       else if (env.ASSETS) response = await env.ASSETS.fetch(request);
       else response = new Response("Not found", { status: 404 });
 

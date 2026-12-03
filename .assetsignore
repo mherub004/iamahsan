@@ -1,5 +1,13 @@
-worker/node_modules/
+worker/
 node_modules/
 .git/
 .wrangler/
 .dev.vars
+wrangler.jsonc
+README.md
+package.json
+package-lock.json
+.env*
+*.pem
+*.key
+secrets/
