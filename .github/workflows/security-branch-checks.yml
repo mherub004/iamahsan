@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - security/admin-hardening-2026-12-03
+      - security/fix-worker-deploy-target-2026-12-03
   pull_request:
     branches: [main]
 permissions:
@@ -21,3 +22,9 @@ jobs:
         run: |
           ! grep -q 'admin/debug-gh' worker/src/index.js
           ! grep -q 'workers.dev' admin.html
+      - name: Verify the admin Worker deploy target is explicit and private
+        run: |
+          grep -q '^name = "iamahsan-worker"$' worker/wrangler.toml
+          grep -q '^workers_dev = false$' worker/wrangler.toml
+          grep -q '^preview_urls = false$' worker/wrangler.toml
+          grep -q -- '--config wrangler.toml' .github/workflows/ci-cd.yml
