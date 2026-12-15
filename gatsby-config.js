@@ -120,29 +120,29 @@ module.exports = {
             }),
             query: `
               {
-              allMarkdownRemark(
-                limit: 30
-                sort: {frontmatter: {date: DESC}}
-                filter: {frontmatter: {template: {eq: "post"}}}
-              ) {
-                edges {
-                  node {
-                    excerpt
-                    html
-                    fields {
-                      slug
-                    }
-                    frontmatter {
-                      title
-                      date
-                      template
-                      description
-                      tags
+                allMarkdownRemark(
+                  limit: 30
+                  sort: {frontmatter: {date: DESC}}
+                  filter: {frontmatter: {template: {eq: "post"}}}
+                ) {
+                  edges {
+                    node {
+                      excerpt
+                      html
+                      fields {
+                        slug
+                      }
+                      frontmatter {
+                        title
+                        date
+                        template
+                        description
+                        tags
+                      }
                     }
                   }
                 }
               }
-            }
             `,
             output: '/rss.xml',
             title: 'Tania Rascia | RSS Feed',
@@ -154,8 +154,8 @@ module.exports = {
     // ===================================================================================
     // Images, styles, and static
     // ===================================================================================
-
-    'gatsby-plugin-postcss'    {
+    'gatsby-plugin-postcss',
+    {
       resolve: 'gatsby-source-filesystem',
       options: {
         name: 'posts',
@@ -169,23 +169,15 @@ module.exports = {
         path: `${__dirname}/static/`,
       },
     },
-    'gatsby-plugin-image',
 
     // ===================================================================================
     // Markdown
     // ===================================================================================
-
     {
       resolve: 'gatsby-transformer-remark',
       options: {
         plugins: [
-          {
-            resolve: 'gatsby-remark-images',
-            options: {
-              backgroundColor: 'transparent',
-              maxWidth: 590,
-            },
-          },
+          // 'gatsby-remark-images', // removed due to sharp dependency
           'gatsby-remark-autolink-headers',
           // 'gatsby-remark-prismjs-copy-button',
           {
@@ -208,7 +200,7 @@ module.exports = {
     },
 
     // ===================================================================================
-    // Search
+    // Search (currently unused)
     // ===================================================================================
   ],
 }

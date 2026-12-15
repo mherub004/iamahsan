@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link, graphql } from 'gatsby'
 import Helmet from 'react-helmet'
-import { GatsbyImage } from 'gatsby-plugin-image'
 
 import { Layout } from '../components/Layout'
 import { SEO } from '../components/SEO'

@@ -1,6 +1,5 @@
 import React from 'react'
 import { Link } from 'gatsby'
-import { GatsbyImage } from 'gatsby-plugin-image'
 
 export const Hero = ({
   highlight,
@@ -38,12 +37,6 @@ export const Hero = ({
       {title && (
         <h1 className={date ? 'has-date' : 'flex-align-center large-gap'}>
           {icon && <img src={icon} alt="" />}
-          {thumbnail && (
-            <GatsbyImage
-              image={thumbnail?.childImageSharp?.gatsbyImageData}
-              alt=""
-            />
-          )}
           {title}
         </h1>
       )}
