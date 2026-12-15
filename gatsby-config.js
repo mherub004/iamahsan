@@ -12,18 +12,6 @@ module.exports = {
     // ===================================================================================
     'gatsby-plugin-react-helmet',
     {
-      resolve: 'gatsby-plugin-netlify',
-      options: {
-        headers: {
-          '/*': [
-            'Referrer-Policy: strict-origin-when-cross-origin',
-            'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()',
-            "Content-Security-Policy: default-src 'self'; script-src 'self' https://utteranc.es; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src https://utteranc.es https://codesandbox.io; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
-          ],
-        },
-      },
-    },
-    {
       resolve: 'gatsby-plugin-sitemap',
       options: {
         output: '/',
@@ -233,51 +221,5 @@ module.exports = {
     // ===================================================================================
     // Search
     // ===================================================================================
-
-    {
-      resolve: 'gatsby-plugin-local-search',
-      options: {
-        name: 'pages',
-        engine: 'flexsearch',
-        engineOptions: {
-          encode: 'icase',
-          tokenize: 'forward',
-          async: false,
-        },
-        query: `
-          {
-            allMarkdownRemark(filter: { frontmatter: { template: { eq: "post" } } }) {
-              nodes {
-                id
-                frontmatter {
-                  title
-                  tags
-                  slug
-                  date(formatString: "MMMM DD, YYYY")
-                  thumbnail {
-                    publicURL
-                  }
-                }
-                rawMarkdownBody
-              }
-            }
-          }
-        `,
-        ref: 'id',
-        index: ['title', 'tags'],
-        store: ['id', 'slug', 'title', 'tags', 'date', 'thumbnail'],
-        normalizer: ({ data }) =>
-          data.allMarkdownRemark.nodes.map((node) => ({
-            id: node.id,
-            slug: `/${node.frontmatter.slug}`,
-            title: node.frontmatter.title,
-            body: node.rawMarkdownBody,
-            tags: node.frontmatter.tags,
-            categories: node.frontmatter.categories,
-            date: node.frontmatter.date,
-            thumbnail: node.frontmatter.thumbnail?.publicURL,
-          })),
-      },
-    },
   ],
 }
