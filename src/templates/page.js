@@ -1,5 +1,6 @@
 import React from 'react'
 import { graphql } from 'gatsby'
+import DOMPurify from 'dompurify'
 import Helmet from 'react-helmet'
 
 import { Layout } from '../components/Layout'
@@ -22,7 +23,7 @@ export default function PageTemplate({ data }) {
         <div
           id={`article-${post.frontmatter.slug}`}
           className="page-article"
-          dangerouslySetInnerHTML={{ __html: post.html }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.html) }}
         />
       </PageLayout>
     </>

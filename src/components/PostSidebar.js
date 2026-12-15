@@ -1,4 +1,5 @@
 import React, { useState, useLayoutEffect, useEffect } from 'react'
+import DOMPurify from 'dompurify'
 
 import { useActiveHash } from '../utils/hooks/useActiveHash'
 
@@ -56,7 +57,7 @@ export const PostSidebar = ({ toc }) => {
                     </a>
                   </li>
                 </ul>
-                <div dangerouslySetInnerHTML={{ __html: toc }} />
+                <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(toc) }} />
               </nav>
             </div>
           </section>
