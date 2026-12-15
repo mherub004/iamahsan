@@ -8,4 +8,6 @@ Tania's personal website running on Gatsby, React, and Node.js.
 
 ## License
 
+_Last updated: 2026-12-15T00:00:00Z_
+
 This project is open source and available under the [MIT License](LICENSE).
