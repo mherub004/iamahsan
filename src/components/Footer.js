@@ -21,7 +21,6 @@ const links = [
 const madeWithLinks = [
   { url: 'https://www.gatsbyjs.org', label: 'Gatsby', icon: gatsby },
   { url: 'https://github.com/taniarascia', label: 'GitHub', icon: github },
-  { url: 'https://www.netlify.com', label: 'Netlify', icon: netlify },
 ]
 
 export const Footer = () => {
