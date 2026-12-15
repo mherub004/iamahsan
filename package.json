@@ -47,12 +47,13 @@
     "react-helmet": "^6.1.0",
     "react-social-icons": "^6.25.0",
     "react-use-flexsearch": "^0.1.1",
-    "dompurify": "^3.0.0"
+    "dompurify": "3.0.8"
   },
   "devDependencies": {
     "eslint": "^8.57.1",
     "eslint-config-react-app": "^7.0.1",
     "postcss": "^8.5.3",
-    "postcss-nesting": "^13.0.1"
+    "postcss-nesting": "^13.0.1",
+    "gatsby-cli": "^5.15.0"
   }
 }
