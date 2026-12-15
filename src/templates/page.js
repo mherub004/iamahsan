@@ -23,7 +23,7 @@ export default function PageTemplate({ data }) {
         <div
           id={`article-${post.frontmatter.slug}`}
           className="page-article"
-          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.html) }}
+          dangerouslySetInnerHTML={{ __html: typeof window !== 'undefined' ? DOMPurify.sanitize(post.html) : post.html }}
         />
       </PageLayout>
     </>

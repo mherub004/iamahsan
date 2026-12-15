@@ -74,7 +74,7 @@ export default function PostTemplate({ data, pageContext }) {
           className="main-article"
           id={post.fields.slug}
           dangerouslySetInnerHTML={{
-            __html: `<div class="introduction" id="introduction"></div>${DOMPurify.sanitize(post.html)}`,
+            __html: `<div class="introduction" id="introduction"></div>${typeof window !== 'undefined' ? DOMPurify.sanitize(post.html) : post.html}`,
           }}
         />
         {(previous || next) && (

@@ -57,7 +57,7 @@ export const PostSidebar = ({ toc }) => {
                     </a>
                   </li>
                 </ul>
-                <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(toc) }} />
+                <div dangerouslySetInnerHTML={{ __html: typeof window !== 'undefined' ? DOMPurify.sanitize(toc) : toc }} />
               </nav>
             </div>
           </section>
