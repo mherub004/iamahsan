@@ -72,7 +72,7 @@ export default function PostTemplate({ data, pageContext }) {
 
         <div
           className="main-article"
-          id={post.fields.slug}
+          id={post.frontmatter.slug}
           dangerouslySetInnerHTML={{
             __html: `<div class="introduction" id="introduction"></div>${sanitize(post.html)}`,
           }}
@@ -81,7 +81,7 @@ export default function PostTemplate({ data, pageContext }) {
           <nav className="post-navigation" aria-label="More posts">
             {previous && (
               <Link
-                to={previous.fields.slug}
+                to={previous.frontmatter.slug}
                 rel="prev"
                 className="post-navigation-link"
               >
@@ -91,7 +91,7 @@ export default function PostTemplate({ data, pageContext }) {
             )}
             {next && (
               <Link
-                to={next.fields.slug}
+                to={next.frontmatter.slug}
                 rel="next"
                 className="post-navigation-link post-navigation-next"
               >
@@ -130,25 +130,8 @@ export const pageQuery = graphql`
         dateISO: date(formatString: "YYYY-MM-DD")
         updatedISO: updated(formatString: "YYYY-MM-DD")
         tags
-        categories
-        description
-        comments_off
-        dated
-        thumbnail {
-          childImageSharp {
-            gatsbyImageData(width: 75, height: 75, layout: FIXED)
-          }
-        }
-        socialImage: thumbnail {
-          childImageSharp {
-            original {
-              src
-              width
-              height
-            }
-          }
-        }
-      }
+                dated
+                      }
     }
   }
 `

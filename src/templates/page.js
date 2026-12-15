@@ -41,12 +41,7 @@ export const pageQuery = graphql`
         htmlTitle
         slug
         description
-        thumbnail {
-          childImageSharp {
-            gatsbyImageData(width: 40, height: 40, layout: FIXED)
-          }
-        }
-      }
+              }
     }
   }
 `

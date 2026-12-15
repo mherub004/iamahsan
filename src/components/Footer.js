@@ -1,6 +1,5 @@
 import React from 'react'
 
-import netlify from '../assets/netlify.png'
 import gatsby from '../assets/gatsby.png'
 import github from '../assets/nav-github.png'
 import { Mail } from '../assets/Mail'

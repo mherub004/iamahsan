@@ -191,9 +191,17 @@ exports.createSchemaCustomization = ({ actions }) => {
       dated: Boolean
       series: String
       updated: Date @dateformat
+      title: String
+      date: Date @dateformat
+      template: String
+      tags: [String]
+      categories: [String]
+      description: String
+      thumbnail: String
+      comments_off: Boolean
     }
   `)
 }
 
-exports.createPages = createPages
+exports.createPages = async () => {}
 exports.onCreateNode = createNode

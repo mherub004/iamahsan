@@ -155,18 +155,7 @@ module.exports = {
     // Images, styles, and static
     // ===================================================================================
 
-    'gatsby-plugin-postcss',
-    {
-      resolve: `gatsby-plugin-sharp`,
-      options: {
-        defaults: {
-          // placeholder: `dominantColor`,
-          backgroundColor: `transparent`,
-        },
-      },
-    },
-    'gatsby-transformer-sharp',
-    {
+    'gatsby-plugin-postcss'    {
       resolve: 'gatsby-source-filesystem',
       options: {
         name: 'posts',

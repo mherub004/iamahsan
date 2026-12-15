@@ -15,9 +15,7 @@ export const Shelves = () => {
           frontmatter {
             slug
             title
-            thumbnail {
-              publicURL
-            }
+            thumbnail
           }
         }
       }
@@ -65,7 +63,7 @@ export const Shelves = () => {
               }
 
               const post = shelfPostsBySlug[link.slug.replace(/^\//, '')]
-              const icon = post?.thumbnail?.publicURL
+              const icon = post?.thumbnail
 
               return (
                 <Link className="post" to={link.slug} key={link.slug}>
