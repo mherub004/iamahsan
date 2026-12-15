@@ -1,6 +1,6 @@
 import React from 'react'
 import { graphql } from 'gatsby'
-import DOMPurify from 'dompurify'
+import { sanitize } from '../utils/purify'
 import Helmet from 'react-helmet'
 
 import { Layout } from '../components/Layout'
@@ -23,7 +23,7 @@ export default function PageTemplate({ data }) {
         <div
           id={`article-${post.frontmatter.slug}`}
           className="page-article"
-          dangerouslySetInnerHTML={{ __html: typeof window !== 'undefined' ? DOMPurify.sanitize(post.html) : post.html }}
+          dangerouslySetInnerHTML={{ __html: sanitize(post.html) }}
         />
       </PageLayout>
     </>

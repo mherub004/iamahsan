@@ -10,7 +10,7 @@ import { Comments } from '../components/Comments'
 import { AuthorCard } from '../components/AuthorCard'
 import { Hero } from '../components/Hero'
 import config from '../utils/config'
-import DOMPurify from 'dompurify'
+import { sanitize } from '../utils/purify'
 import { slugify } from '../utils/helpers'
 
 export default function PostTemplate({ data, pageContext }) {
@@ -74,7 +74,7 @@ export default function PostTemplate({ data, pageContext }) {
           className="main-article"
           id={post.fields.slug}
           dangerouslySetInnerHTML={{
-            __html: `<div class="introduction" id="introduction"></div>${typeof window !== 'undefined' ? DOMPurify.sanitize(post.html) : post.html}`,
+            __html: `<div class="introduction" id="introduction"></div>${sanitize(post.html)}`,
           }}
         />
         {(previous || next) && (
