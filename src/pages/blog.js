@@ -4,7 +4,7 @@ import Helmet from 'react-helmet'
 
 import { Hero } from '../components/Hero'
 import { Layout } from '../components/Layout'
-import { Search } from '../components/Search'
+import { Posts } from '../components/Posts'
 import { SEO } from '../components/SEO'
 import { PageLayout } from '../components/PageLayout'
 import { getSimplifiedPosts } from '../utils/helpers'
@@ -39,7 +39,7 @@ export default function Blog({ data }) {
           icon={blog}
         />
 
-        <Search data={simplifiedPosts} section="blog" detailed />
+        <Posts data={simplifiedPosts} showYears />
       </PageLayout>
     </>
   )
@@ -63,9 +63,6 @@ export const articlesQuery = graphql`
             date(formatString: "MMMM DD, YYYY")
             title
             tags
-            thumbnail {
-              publicURL
-            }
           }
         }
       }

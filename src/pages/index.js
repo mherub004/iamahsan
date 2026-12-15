@@ -230,9 +230,6 @@ export const pageQuery = graphql`
             title
             tags
             categories
-            thumbnail {
-              publicURL
-            }
           }
         }
       }
