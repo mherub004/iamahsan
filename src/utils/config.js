@@ -1,7 +1,7 @@
 const config = {
-  siteTitle: "Tania Rascia's Website",
-  siteAuthor: 'Tania Rascia',
-  siteUrl: 'https://www.taniarascia.com',
+  siteTitle: "iamahsan.org",
+  siteAuthor: 'My Site',
+  siteUrl: 'https://iamahsan.org',
   siteLogo: '/logo.png',
   description:
     'Software engineer and open source creator. This is my digital garden.',
