@@ -207,8 +207,28 @@ exports.createPages = createPages
 exports.onCreateNode = createNode
 
 // jsdom is only used at build/runtime in Node for HTML sanitisation; never
-// bundle it (or its Node built-ins) into the browser bundle.
+// bundle it (or its Node built-ins) into the browser or SSR bundles.
 exports.onCreateWebpackConfig = ({ stage, actions }) => {
+  const nodeStages = ['build-html', 'develop-html']
+
+  if (nodeStages.includes(stage)) {
+    // The SSR/HTML bundle runs in Node, where these are available natively.
+    // Excluding them (and jsdom) keeps webpack from trying to bundle Node
+    // built-ins that don't resolve in the browser.
+    const nodeBuiltins = [
+      'fs', 'path', 'stream', 'http', 'https', 'url', 'util', 'zlib',
+      'crypto', 'buffer', 'assert', 'events', 'os', 'querystring',
+      'string_decoder', 'net', 'tls', 'child_process', 'worker_threads',
+      'vm', 'sqlite',
+    ]
+    actions.setWebpackConfig({
+      externals: [
+        { jsdom: 'commonjs jsdom' },
+        ...nodeBuiltins.map((m) => ({ [m]: `commonjs ${m}`, [`node:${m}`]: `commonjs node:${m}` })),
+      ],
+    })
+  }
+
   if (stage === 'build-javascript' || stage === 'develop') {
     actions.setWebpackConfig({
       externals: {
