@@ -4,9 +4,8 @@ import gatsby from '../assets/gatsby.png'
 import github from '../assets/nav-github.png'
 import { Mail } from '../assets/Mail'
 import { Rss } from '../assets/Rss'
-import { Bluesky } from '../assets/Bluesky'
-import { Coffee } from '../assets/Coffee'
 import { Heart } from '../assets/Heart'
+import { SocialIcon } from 'react-social-icons'
 
 const links = [
   { url: 'mailto:mherub.diu.cse@gmail.com', label: 'Email', Icon: Mail },
