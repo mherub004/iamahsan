@@ -1,14 +1,14 @@
 const config = {
   siteTitle: "iamahsan.org",
-  siteAuthor: 'My Site',
+  siteAuthor: "Mherub Ahsan",
   siteUrl: 'https://iamahsan.org',
   siteLogo: '/logo.png',
   description:
-    'Software engineer and open source creator. This is my digital garden.',
+    'IT systems, cloud engineering, and practical AI. Notes and projects from an IT System Administrator and M.Sc. Data Science student.',
   profiles: [
-    'https://github.com/taniarascia',
-    'https://bsky.app/profile/tania.dev',
-    'https://taniarascia.substack.com',
+    'https://github.com/mherub004',
+    'https://www.linkedin.com/in/mherub-ahsan-27967b117',
+    'mailto:mherub.diu.cse@gmail.com',
   ],
 }
 

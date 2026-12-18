@@ -17,12 +17,12 @@ export default function Projects() {
   const imagesByPath = useContentImages()
   const title = 'Projects'
   const description =
-    "Open-source projects I've made over the years, including this website, an emulator, and various games, apps, frameworks, and boilerplates."
+    "Projects and experiments I've worked on over the years — IT infrastructure, cloud tooling, data, and practical AI."
 
   useEffect(() => {
     async function getStars() {
       const repos = await fetch(
-        'https://api.github.com/users/taniarascia/repos?per_page=100'
+        'https://api.github.com/users/mherub004/repos?per_page=100'
       )
 
       return repos.json()
@@ -51,7 +51,7 @@ export default function Projects() {
                   {repos.find((repo) => repo.name === project.slug) && (
                     <div className="star">
                       <a
-                        href={`https://github.com/taniarascia/${project.slug}/stargazers`}
+                        href={`https://github.com/mherub004/${project.slug}/stargazers`}
                       >
                         {Number(
                           repos.find((repo) => repo.name === project.slug)
@@ -65,7 +65,7 @@ export default function Projects() {
                 <time>{project.date}</time>
                 <a
                   className="card-header"
-                  href={`https://github.com/taniarascia/${project.slug}`}
+                  href={`https://github.com/mherub004/${project.slug}`}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -80,7 +80,7 @@ export default function Projects() {
                     </a>
                   )}
                   <a
-                    href={`https://github.com/taniarascia/${project.slug}`}
+                    href={`https://github.com/mherub004/${project.slug}`}
                     target="_blank"
                     rel="noreferrer"
                   >

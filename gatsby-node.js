@@ -203,5 +203,17 @@ exports.createSchemaCustomization = ({ actions }) => {
   `)
 }
 
-exports.createPages = async () => {}
+exports.createPages = createPages
 exports.onCreateNode = createNode
+
+// jsdom is only used at build/runtime in Node for HTML sanitisation; never
+// bundle it (or its Node built-ins) into the browser bundle.
+exports.onCreateWebpackConfig = ({ stage, actions }) => {
+  if (stage === 'build-javascript' || stage === 'develop') {
+    actions.setWebpackConfig({
+      externals: {
+        jsdom: 'commonjs jsdom',
+      },
+    })
+  }
+}

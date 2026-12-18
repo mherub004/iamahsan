@@ -6,10 +6,11 @@ export const AuthorCard = () => {
     <aside className="author-card">
       <img src="/ram.png" alt="" width="80" height="80" />
       <p>
-        Hey! I'm Tania, the software engineer tending to this digital garden.
-        You can read <Link to="/me">more about me</Link>, or subscribe by{' '}
+        Hey! I'm Mherub, an IT System Administrator and M.Sc. Data Science
+        student tending to this digital garden. You can read{' '}
+        <Link to="/me">more about me</Link>, or get in touch by{' '}
         <a
-          href="https://taniarascia.substack.com"
+          href="mailto:mherub.diu.cse@gmail.com"
           target="_blank"
           rel="noopener noreferrer"
         >

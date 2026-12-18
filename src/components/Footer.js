@@ -9,18 +9,13 @@ import { Coffee } from '../assets/Coffee'
 import { Heart } from '../assets/Heart'
 
 const links = [
-  { url: 'https://taniarascia.substack.com', label: 'Email signup', Icon: Mail },
+  { url: 'mailto:mherub.diu.cse@gmail.com', label: 'Email', Icon: Mail },
   { url: '/rss.xml', label: 'RSS feed', Icon: Rss },
-  { url: 'https://bsky.app/profile/tania.dev', label: 'Bluesky', Icon: Bluesky },
-  {
-    url: 'https://ko-fi.com/taniarascia',
-    label: 'Buy me a coffee',
-    Icon: Coffee,
-  },
+  { url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117', label: 'LinkedIn', Icon: Bluesky },
 ]
 const madeWithLinks = [
   { url: 'https://www.gatsbyjs.org', label: 'Gatsby', icon: gatsby },
-  { url: 'https://github.com/taniarascia', label: 'GitHub', icon: github },
+  { url: 'https://github.com/mherub004', label: 'GitHub', icon: github },
 ]
 
 export const Footer = () => {
@@ -57,7 +52,7 @@ export const Footer = () => {
           ))}
         </nav>
         <div className="footer-made-by">
-          Made with <Heart size={14} /> by Tania Rascia
+          Made with <Heart size={14} /> by Mherub Ahsan
         </div>
       </section>
     </footer>

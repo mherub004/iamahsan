@@ -116,7 +116,7 @@ PostTemplate.Layout = Layout
 
 export const pageQuery = graphql`
   query BlogPostBySlug($slug: String!) {
-    markdownRemark(frontmatter: { slug: { eq: $slug } }) {
+    markdownRemark(fields: { slug: { eq: $slug } }) {
       html
       excerpt
       tableOfContents(maxDepth: 3)

@@ -10,7 +10,7 @@ import { Close } from '../assets/Close'
 import { ColorDropdown } from './ColorDropdown'
 import { mainNavLinks as links } from '../data/navLinks'
 
-const socialLinks = [{ url: 'https://bsky.app/profile/tania.dev' }]
+const socialLinks = [{ url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117' }]
 
 export const Navigation = ({
   handleUpdateTheme,
@@ -37,13 +37,13 @@ export const Navigation = ({
               <img
                 src={floppyLogo}
                 className="navbar-logo"
-                alt="tania.dev"
+                alt="iamahsan.org"
                 title="💾"
                 height="16"
                 width="16"
               />
             </span>
-            <span className="site-name">tania.dev</span>
+            <span className="site-name">iamahsan.org</span>
           </Link>
         </div>
       </div>

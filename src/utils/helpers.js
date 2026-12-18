@@ -44,7 +44,7 @@ export function appendComments() {
 
   commentScript.async = true
   commentScript.src = 'https://utteranc.es/client.js'
-  commentScript.setAttribute('repo', 'taniarascia/comments')
+  commentScript.setAttribute('repo', 'mherub004/iamahsan')
   commentScript.setAttribute('issue-term', 'pathname')
   commentScript.setAttribute('id', 'utterances')
   commentScript.setAttribute(

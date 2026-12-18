@@ -1,8 +1,10 @@
 ---
 title: "Home"
-date: "2023-01-01"
+date: "2024-01-01"
 template: "page"
 slug: "home"
 ---
 
-Welcome to the iamahsan.org site. This is a placeholder home page.
+Welcome to **iamahsan.org** — the digital home of Mherub Ahsan.
+
+This is where I document my work in IT systems, cloud engineering, and practical AI. You'll find notes, projects, and the occasional deep dive into the technology I use every day.

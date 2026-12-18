@@ -23,22 +23,17 @@ export const Sidebar = ({
   const subLinks = subNavLinks
   const socialLinks = [
     {
-      url: 'https://taniarascia.substack.com',
-      label: 'Email signup',
+      url: 'mailto:mherub.diu.cse@gmail.com',
+      label: 'Email',
       Icon: Mail,
     },
-    { url: 'https://github.com/taniarascia', label: 'GitHub', Icon: GitHub },
+    { url: 'https://github.com/mherub004', label: 'GitHub', Icon: GitHub },
     {
-      url: 'https://bsky.app/profile/tania.dev',
-      label: 'Bluesky',
+      url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117',
+      label: 'LinkedIn',
       Icon: Bluesky,
     },
     { url: '/rss.xml', label: 'RSS feed', Icon: Rss },
-    {
-      url: 'https://taniarascia.github.io/new-moon/',
-      label: 'New Moon',
-      image: newMoon?.publicURL,
-    },
   ]
 
   return (
@@ -50,13 +45,13 @@ export const Sidebar = ({
               <img
                 src={floppyLogo}
                 className="navbar-logo"
-                alt="tania.dev"
+                alt="iamahsan.org"
                 title="💾"
                 height="16"
                 width="16"
               />
             </span>
-            <span className="site-name">tania.dev</span>
+            <span className="site-name">iamahsan.org</span>
           </Link>
           <div className="flex-align-center">
             <ColorDropdown
@@ -83,8 +78,8 @@ export const Sidebar = ({
       <section className="sidebar-section">
         <div className="sidebar-content">
           <p>
-            I'm <Link to="/me">Tania</Link>, software engineer and open-source
-            creator. This is my digital garden. 🌱
+            I'm <Link to="/me">Mherub</Link>, an IT System Administrator and
+            M.Sc. Data Science student. This is my digital garden. 🌱
           </p>
         </div>
       </section>

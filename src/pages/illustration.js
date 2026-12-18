@@ -8,19 +8,14 @@ import { PageLayout } from '../components/PageLayout'
 import config from '../utils/config'
 
 const images = [
-  { url: '/illustrations/Ram.png', title: 'RAM Ram' },
-  { url: '/illustrations/Kohaku.png', title: 'Kohaku River' },
-  { url: '/illustrations/Slurms.png', title: 'Slurms MacKenzie' },
-  { url: '/illustrations/Charizard.png', title: 'Charizard' },
-  { url: '/illustrations/MechaRam.png', title: 'Mecha Ram' },
-  { url: '/illustrations/Squirtle.png', title: 'Squirtle' },
-  { url: '/illustrations/Wartortle.png', title: 'Wartortle' },
-  { url: '/illustrations/Blastoise.png', title: 'Blastoise' },
+  { url: '/illustrations/erlangen.png', title: 'Erlangen, Germany' },
+  { url: '/illustrations/cloud.png', title: 'Cloud & Infrastructure' },
+  { url: '/illustrations/data.png', title: 'Data & AI' },
 ]
 
 export default function Illustration() {
   const title = 'Art'
-  const description = "I don't draw much, but here's a few illustrations."
+  const description = 'A few visuals from my world — systems, data, and home.'
 
   return (
     <>

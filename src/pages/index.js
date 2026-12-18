@@ -36,71 +36,55 @@ export default function Index({ data }) {
         <Hero type="index">
           <div className="hero-wrapper">
             <div>
-              <h1 className="flex-align-center gap">Hey, I'm Tania!</h1>
+              <h1 className="flex-align-center gap">Hey, I'm Mherub!</h1>
               <p className="hero-description hero-tagline">
-                Principal software engineer, writer, all-around nerd.
+                IT systems, cloud engineering, and practical AI.
               </p>
               <Heading title="A brief timeline" small />
               <ul className="hero-eras">
                 <li>
-                  <span className="era-dates">1998&ndash;2006</span>
+                  <span className="era-dates">Earlier</span>
                   <span>
-                    Geocities kid, forum-goer, gamer, lover of obscure '80s
-                    bands.
+                    Curious about how computers, networks, and the internet
+                    actually work — tinkering and self-teaching along the way.
                   </span>
                 </li>
                 <li>
-                  <span className="era-dates">2007&ndash;2014</span>
+                  <span className="era-dates">Now</span>
                   <span>
-                    <Link to="/from-cooking-to-coding">Professional chef</Link>:
-                    Culinary degree, 60-hour weeks in Chicago kitchens, line
-                    cook to chef-manager by 22.
+                    <Link to="/me">IT System Administrator</Link> at ABL GmbH,
+                    keeping systems running for 150&ndash;500 users — Microsoft
+                    365, identity, endpoints, networking, and the hardware
+                    people rely on.
                   </span>
                 </li>
                 <li>
-                  <span className="era-dates">2014&ndash;2020</span>
+                  <span className="era-dates">Also</span>
                   <span>
-                    <Link to="/how-i-made-a-career-change-into-web-development">
-                      Career change
-                    </Link>
-                    : Unpaid intern by day, cook by night, then junior dev to
-                    senior engineer.{' '}
-                    <Link to="/everything-i-know-as-a-software-developer-without-a-degree">
-                      Wrote everything down
-                    </Link>{' '}
-                    along the way.
+                    <Link to="/me">M.Sc. Data Science student</Link> at FAU
+                    Erlangen, connecting machine learning and AI with hands-on
+                    IT operations.
                   </span>
                 </li>
                 <li>
-                  <span className="era-dates">2021&ndash;now</span>
+                  <span className="era-dates">Exploring</span>
                   <span>
-                    <Link to="/resume">Principal software engineer</Link>:
-                    Building design systems, setting technical direction,
-                    shipping features, and still documenting:{' '}
-                    <Link to="/blog">{postCount} posts</Link>,{' '}
-                    <Link to="/me#publications">40+ publications</Link>, and{' '}
-                    <a
-                      href="https://github.com/taniarascia"
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      20,000+ stars on GitHub
-                    </a>
-                    .
+                    Cloud engineering with Azure, Docker, Terraform, and
+                    Kubernetes — building the bridge between reliable
+                    infrastructure and modern tooling.
                   </span>
                 </li>
               </ul>
               <p className="hero-description">
-                <Link to="/me">Also</Link>: city explorer, weight-lifter,
-                brick-clicker, accordion enthusiast, biker, Magic gatherer,
-                webmaster.
+                <Link to="/blog">{postCount} posts</Link>, notes, and projects
+                as I keep learning and building.
               </p>
             </div>
             <div className="hero-image-container">
-              <img src="/ram.png" className="hero-image" alt="RAM Ram" />
+              <img src="/ram.png" className="hero-image" alt="Mherub Ahsan" />
               <aside className="hero-bubble">
-                Can't remember how to spell my name? Just go to{' '}
-                <a href="https://tania.dev">tania.dev</a>!
+                IT systems · Cloud · Practical AI — find me at{' '}
+                <a href="https://iamahsan.org">iamahsan.org</a>!
               </aside>
             </div>
           </div>
@@ -176,7 +160,7 @@ export default function Index({ data }) {
                   <div className="card" key={`hightlight-${project.slug}`}>
                     <time>{project.date}</time>
                     <a
-                      href={`https://github.com/taniarascia/${project.slug}`}
+                      href={`https://github.com/mherub004/${project.slug}`}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -193,7 +177,7 @@ export default function Index({ data }) {
                         </a>
                       )}
                       <a
-                        href={`https://github.com/taniarascia/${project.slug}`}
+                        href={`https://github.com/mherub004/${project.slug}`}
                         target="_blank"
                         rel="noreferrer"
                       >

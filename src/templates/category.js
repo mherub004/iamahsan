@@ -17,7 +17,7 @@ export default function CategoryTemplate({ data, pageContext }) {
   const simplifiedPosts = useMemo(() => getSimplifiedPosts(posts), [posts])
   const message =
     totalCount === 1 ? ' post categorized as:' : ' posts categorized as:'
-  const description = `All posts in the ${category} category written by Tania Rascia.`
+  const description = `All posts in the ${category} category written by Mherub Ahsan.`
 
   return (
     <>

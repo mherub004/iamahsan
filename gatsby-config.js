@@ -1,10 +1,10 @@
 module.exports = {
   siteMetadata: {
-    title: "Tania Rascia's Website",
-    author: { name: 'Tania Rascia' },
+    title: "Mherub Ahsan's Website",
+    author: { name: 'Mherub Ahsan' },
     siteUrl: 'https://iamahsan.org',
     description:
-      'Software engineer and open source creator. This is my digital garden.',
+      'IT systems, cloud engineering, and practical AI. Notes and projects from an IT System Administrator and M.Sc. Data Science student.',
   },
   plugins: [
     // ===================================================================================
@@ -58,10 +58,10 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-manifest',
       options: {
-        name: "Tania Rascia's Website",
-        short_name: 'taniarascia.com',
+        name: "Mherub Ahsan's Website",
+        short_name: 'iamahsan.org',
         description:
-          'Software engineer and open source creator. This is my digital garden.',
+          'IT systems, cloud engineering, and practical AI. Notes and projects from an IT System Administrator and M.Sc. Data Science student.',
         start_url: '/',
         background_color: 'white',
         // theme_color: '#959af8',
@@ -106,7 +106,7 @@ module.exports = {
                   categories: edge.node.frontmatter.tags,
                   custom_elements: [
                     { 'content:encoded': html },
-                    { author: 'hello@taniarascia.com' },
+                    { author: 'mherub.diu.cse@gmail.com' },
                   ],
                 })
               })
@@ -145,7 +145,7 @@ module.exports = {
               }
             `,
             output: '/rss.xml',
-            title: 'Tania Rascia | RSS Feed',
+            title: 'Mherub Ahsan | RSS Feed',
           },
         ],
       },
