@@ -1,10 +1,15 @@
 name: CI
 
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
 on:
   push:
-    branches: ["*"]
+    branches: ["main"]
   pull_request:
-    branches: ["*"]
+    branches: ["main"]
 
 jobs:
   build:
