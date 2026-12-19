@@ -10,7 +10,7 @@ import { SocialIcon } from 'react-social-icons'
 const links = [
   { url: 'mailto:mherub.diu.cse@gmail.com', label: 'Email', Icon: Mail },
   { url: '/rss.xml', label: 'RSS feed', Icon: Rss },
-  { url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117', label: 'LinkedIn', Icon: Bluesky },
+  { url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117', label: 'LinkedIn' },
 ]
 const madeWithLinks = [
   { url: 'https://www.gatsbyjs.org', label: 'Gatsby', icon: gatsby },
@@ -30,7 +30,11 @@ export const Footer = () => {
               key={link.url}
               className="footer-link"
             >
-              <link.Icon size={15} />
+              {link.Icon ? (
+                <link.Icon size={15} />
+              ) : (
+                <SocialIcon url={link.url} style={{ height: 15, width: 15 }} />
+              )}
               {link.label}
             </a>
           ))}
