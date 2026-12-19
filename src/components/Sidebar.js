@@ -8,7 +8,7 @@ import { mainNavLinks, subNavLinks } from '../data/navLinks'
 import { Moon } from '../assets/Moon'
 import { Sun } from '../assets/Sun'
 import { Mail } from '../assets/Mail'
-import { Bluesky } from '../assets/Bluesky'
+import { SocialIcon } from 'react-social-icons'
 import { Rss } from '../assets/Rss'
 import { GitHub } from '../assets/GitHub'
 
@@ -31,7 +31,6 @@ export const Sidebar = ({
     {
       url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117',
       label: 'LinkedIn',
-      Icon: Bluesky,
     },
     { url: '/rss.xml', label: 'RSS feed', Icon: Rss },
   ]
@@ -110,7 +109,7 @@ export const Sidebar = ({
                     {Icon ? (
                       <Icon size={20} />
                     ) : (
-                      <img src={image} alt="" width="20" height="20" />
+                      <SocialIcon url={url} style={{ height: 20, width: 20 }} />
                     )}
                   </a>
                 ) : (
@@ -118,7 +117,7 @@ export const Sidebar = ({
                     {Icon ? (
                       <Icon size={20} />
                     ) : (
-                      <img src={image} alt="" width="20" height="20" />
+                      <SocialIcon url={url} style={{ height: 20, width: 20 }} />
                     )}
                   </a>
                 )}
