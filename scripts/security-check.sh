@@ -10,7 +10,7 @@ matches=$(grep -rIlE "$PATTERNS" . \
     --exclude-dir=node_modules \
     --exclude-dir=.git \
     --exclude=worker/index.js \
-    --no-follow-symlinks || true)
+    || true)
 
 if [[ -n "$matches" ]]; then
   count=$(echo "$matches" | wc -l)
