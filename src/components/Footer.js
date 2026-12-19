@@ -8,7 +8,7 @@ import { Heart } from '../assets/Heart'
 import { SocialIcon } from 'react-social-icons'
 import { LinkedIn } from '../assets/LinkedIn'
 import { Discord } from '../assets/Discord'
-import { LinkedIn } from '../assets/LinkedIn'
+
 
 const links = [
   { url: 'mailto:mherub.diu.cse@gmail.com', label: 'Email', Icon: Mail },
