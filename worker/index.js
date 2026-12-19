@@ -16,12 +16,24 @@ export default {
         return new Response('Bot detected', { status: 403 });
       }
 
-      // Turnstile verification endpoint with basic IP rate limiting
+      // Turnstile verification endpoint with IP rate limiting and cleanup
       const url = new URL(request.url);
       if (request.method === 'POST' && url.pathname === '/api/verify-turnstile') {
-        // Rate limiting: max MAX_ATTEMPTS requests per IP per RATE_LIMIT_WINDOW_MS
-        const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';
+        // Clean up stale entries before checking
         const now = Date.now();
+        for (const [k, e] of rateMap.entries()) {
+          if (now - e.first > RATE_LIMIT_WINDOW_MS) {
+            rateMap.delete(k);
+          }
+        }
+        // Rate limiting: max MAX_ATTEMPTS requests per IP per RATE_LIMIT_WINDOW_MS
+        const ip = request.headers.get('CF-Connecting-IP') || request.cf?.clientTcpIp;
+        if (!ip) {
+          return new Response(JSON.stringify({ ok: false, error: 'Unable to determine client IP' }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
         const entry = rateMap.get(ip);
         if (entry) {
           if (now - entry.first > RATE_LIMIT_WINDOW_MS) {
@@ -44,12 +56,13 @@ export default {
 
         const { token } = await request.json();
         const secret = env.TURNSTILE_SECRET; // must be set via `wrangler secret`
+        const params = new URLSearchParams({ secret, response: token });
         const verifyRes = await fetch(
           `https://challenges.cloudflare.com/turnstile/v0/siteverify`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: `secret=${secret}&response=${token}`,
+            body: params.toString(),
           }
         );
         const result = await verifyRes.json();
