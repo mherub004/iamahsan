@@ -7,6 +7,26 @@ const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
 const MAX_ATTEMPTS = 5; // max verification attempts per IP per window
 const rateMap = new Map(); // ip -> { count, first }
 
+// Maximum entries to keep in the rate‑limit map (prevent unbounded memory use)
+const MAX_RATE_MAP_SIZE = 10_000;
+// Limit cleanup work per request to avoid long loops
+const CLEANUP_BATCH = 100;
+
+/**
+ * Remove stale entries (older than the rate‑limit window) from rateMap.
+ * Stops after CLEANUP_BATCH deletions to keep the operation O(1) per request.
+ */
+function cleanUpRateMap(now) {
+  let removed = 0;
+  for (const [k, e] of rateMap.entries()) {
+    if (now - e.first > RATE_LIMIT_WINDOW_MS) {
+      rateMap.delete(k);
+      removed++;
+      if (removed >= CLEANUP_BATCH) break;
+    }
+  }
+}
+
 export default {
   async fetch(request, env) {
     try {
@@ -16,17 +36,21 @@ export default {
         return new Response('Bot detected', { status: 403 });
       }
 
-      // Turnstile verification endpoint with IP rate limiting and cleanup
+      // Turnstile verification endpoint with IP rate limiting, cleanup, and token validation
       const url = new URL(request.url);
       if (request.method === 'POST' && url.pathname === '/api/verify-turnstile') {
-        // Clean up stale entries before checking
+        // Clean up stale entries (bounded) before checking
         const now = Date.now();
-        for (const [k, e] of rateMap.entries()) {
-          if (now - e.first > RATE_LIMIT_WINDOW_MS) {
-            rateMap.delete(k);
-          }
+        cleanUpRateMap(now);
+        // Ensure map does not exceed maximum size
+        if (rateMap.size >= MAX_RATE_MAP_SIZE) {
+          return new Response(JSON.stringify({ ok: false, error: 'Rate limit map full' }), {
+            status: 429,
+            headers: { 'Content-Type': 'application/json' },
+          });
         }
-        // Rate limiting: max MAX_ATTEMPTS requests per IP per RATE_LIMIT_WINDOW_MS
+
+        // Get client IP from trusted header only
         const ip = request.headers.get('CF-Connecting-IP') || request.cf?.clientTcpIp;
         if (!ip) {
           return new Response(JSON.stringify({ ok: false, error: 'Unable to determine client IP' }), {
@@ -34,6 +58,8 @@ export default {
             headers: { 'Content-Type': 'application/json' },
           });
         }
+
+        // Rate limiting per IP
         const entry = rateMap.get(ip);
         if (entry) {
           if (now - entry.first > RATE_LIMIT_WINDOW_MS) {
@@ -54,7 +80,16 @@ export default {
           });
         }
 
+        // Validate token format
         const { token } = await request.json();
+        if (typeof token !== 'string' || token.length > 256 || !/^[A-Za-z0-9_-]+$/.test(token)) {
+          return new Response(JSON.stringify({ ok: false, error: 'Invalid token' }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+
+        // Forward to Cloudflare Turnstile verification (URL‑encoded safely)
         const secret = env.TURNSTILE_SECRET; // must be set via `wrangler secret`
         const params = new URLSearchParams({ secret, response: token });
         const verifyRes = await fetch(
