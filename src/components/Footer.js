@@ -7,11 +7,14 @@ import { Rss } from '../assets/Rss'
 import { Heart } from '../assets/Heart'
 import { SocialIcon } from 'react-social-icons'
 import { LinkedIn } from '../assets/LinkedIn'
+import { Discord } from '../assets/Discord'
+import { LinkedIn } from '../assets/LinkedIn'
 
 const links = [
   { url: 'mailto:mherub.diu.cse@gmail.com', label: 'Email', Icon: Mail },
   { url: '/rss.xml', label: 'RSS feed', Icon: Rss },
   { url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117', label: 'LinkedIn', Icon: LinkedIn },
+  { url: 'https://discord.com/users/mherub_004', label: 'Discord', Icon: Discord },
 ]
 const madeWithLinks = [
   { url: 'https://www.gatsbyjs.org', label: 'Gatsby', icon: gatsby },

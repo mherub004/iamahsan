@@ -12,6 +12,7 @@ import { SocialIcon } from 'react-social-icons'
 import { Rss } from '../assets/Rss'
 import { GitHub } from '../assets/GitHub'
 import { LinkedIn } from '../assets/LinkedIn'
+import { Discord } from '../assets/Discord'
 
 export const Sidebar = ({
   theme,
@@ -33,6 +34,7 @@ export const Sidebar = ({
       url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117',
       label: 'LinkedIn', Icon: LinkedIn,
     },
+    { url: 'https://discord.com/users/mherub_004', label: 'Discord', Icon: Discord },
     { url: '/rss.xml', label: 'RSS feed', Icon: Rss },
   ]
 
