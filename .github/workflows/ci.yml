@@ -36,7 +36,6 @@ jobs:
 
       - name: Run npm audit (critical severity only)
         run: npm audit --audit-level=critical
-        continue-on-error: true
 
       - name: Build site
         run: npm run build
