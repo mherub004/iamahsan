@@ -5,8 +5,4 @@ template: "page"
 slug: "about"
 ---
 
-I'm **Mherub Ahsan**, an IT System Administrator and M.Sc. Data Science student based in Erlangen, Germany.
-
-I keep enterprise IT running — managing systems for 150–500 users — while studying how to bring machine learning and practical AI into real infrastructure. My work bridges reliable operations with modern cloud engineering.
-
-This site is where I write down what I learn along the way.
+I'm **Mherub Ahsan** — an IT systems professional, cloud‑engineering enthusiast, and practical AI explorer. I work as an IT System Administrator at ABL GmbH in Lauf, Germany, supporting 150–500 users across Microsoft 365, identity and access, endpoint management, and networking. I’m also pursuing an **M.Sc. in Data Science** at FAU Erlangen-Nürnberg, where I research self-supervised learning for dysarthric speech recognition.
