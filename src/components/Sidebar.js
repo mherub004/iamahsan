@@ -11,6 +11,7 @@ import { Mail } from '../assets/Mail'
 import { SocialIcon } from 'react-social-icons'
 import { Rss } from '../assets/Rss'
 import { GitHub } from '../assets/GitHub'
+import { LinkedIn } from '../assets/LinkedIn'
 
 export const Sidebar = ({
   theme,
@@ -30,7 +31,7 @@ export const Sidebar = ({
     { url: 'https://github.com/mherub004', label: 'GitHub', Icon: GitHub },
     {
       url: 'https://www.linkedin.com/in/mherub-ahsan-27967b117',
-      label: 'LinkedIn',
+      label: 'LinkedIn', Icon: LinkedIn,
     },
     { url: '/rss.xml', label: 'RSS feed', Icon: Rss },
   ]
