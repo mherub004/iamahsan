@@ -20,17 +20,21 @@ const rateMap = new Map(); // ip -> { count, first }
 
 // Maximum entries to keep in the rate-limit map (prevent unbounded memory use)
 const MAX_RATE_MAP_SIZE = 10_000;
+// Bound cleanup work per request so a full sweep can never become a DoS vector
+const CLEANUP_BATCH = 100;
 
 /**
- * Remove ALL stale entries (older than the rate-limit window) from rateMap.
- * Bounded by construction: entries only live for RATE_LIMIT_WINDOW_MS, and the
- * map is hard-capped at MAX_RATE_MAP_SIZE. Sweeping fully on each insertion
- * keeps the map from ever growing beyond the cap.
+ * Remove a bounded batch of stale entries (older than the rate-limit window).
+ * Runs in O(CLEANUP_BATCH) worst case per request; combined with the hard cap
+ * (MAX_RATE_MAP_SIZE) the map stays bounded without a per-request full sweep.
  */
 function cleanUpRateMap(now) {
+  let removed = 0;
   for (const [k, e] of rateMap.entries()) {
     if (now - e.first > RATE_LIMIT_WINDOW_MS) {
       rateMap.delete(k);
+      removed++;
+      if (removed >= CLEANUP_BATCH) break;
     }
   }
 }
@@ -94,7 +98,13 @@ function parseCookies(header) {
     if (idx > 0) {
       const k = part.slice(0, idx).trim();
       const v = part.slice(idx + 1).trim();
-      out[k] = decodeURIComponent(v);
+      let decoded;
+      try {
+        decoded = decodeURIComponent(v);
+      } catch (_) {
+        continue; // malformed value — skip it, never let it crash the worker
+      }
+      out[k] = decoded;
     }
   }
   return out;
@@ -201,22 +211,27 @@ function challengePage(returnTo) {
 }
 
 // ---------------------------------------------------------------------------
-// Known search-engine crawlers (let through for SEO)
+// Bot detection — use Cloudflare's server-side signals, never a client-supplied
+// User-Agent header (which is trivially spoofable).
 // ---------------------------------------------------------------------------
-const CRAWLERS =
-  /googlebot|bingbot|duckduckbot|baiduspider|yandex|slurp|facebookexternalhit|twitterbot|linkedinbot|applebot|petalbot|ahrefsbot|semrushbot|archive\.org|gptbot|ccbot/i;
-
-function isCrawler(ua) {
-  return !!ua && CRAWLERS.test(ua);
-}
-
-// A page navigation (as opposed to a static asset) -> gate it.
-function isPageRequest(url, accept) {
+// A request that is not a static asset and not an API call is a page
+// navigation and must pass the verification gate. This decision is based on
+// the URL path alone (not the client-controlled Accept header).
+function isPageRequest(url) {
   if (url.pathname.startsWith('/api/')) return false;
   if (/\.(js|css|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|otf|eot|map|json|xml|txt|webmanifest)$/i.test(url.pathname)) {
     return false;
   }
-  return !!accept && accept.includes('text/html');
+  return true;
+}
+
+// Cloudflare's verified-bot signal is computed server-side and cannot be
+// spoofed by setting a User-Agent header. Search engines and other known good
+// bots are let through for SEO; everything else is gated.
+function isVerifiedBot(request) {
+  const bm = request.cf?.botManagement;
+  if (!bm) return false;
+  return bm.verifiedBot === true || bm.goodBot === true || bm.isVerifiedBot === true;
 }
 
 export default {
@@ -334,10 +349,11 @@ export default {
         return new Response('Method Not Allowed', { status: 405 });
       }
 
-      // Server-side verification gate for HTML page navigations.
-      const accept = request.headers.get('Accept') || '';
-      const ua = request.headers.get('User-Agent') || '';
-      if (isPageRequest(url, accept) && !isCrawler(ua)) {
+      // Server-side verification gate for page navigations.
+      // The decision uses the URL path only (never the client-controlled
+      // Accept header), and known good bots are identified via Cloudflare's
+      // server-side bot signal, not a spoofable User-Agent.
+      if (isPageRequest(url) && !isVerifiedBot(request)) {
         const cookies = parseCookies(request.headers.get('Cookie'));
         const cookieVal = cookies[COOKIE_NAME];
         let valid = false;
