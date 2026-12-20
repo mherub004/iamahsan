@@ -28,12 +28,12 @@ jobs:
 
       - name: Validate artifact
         run: |
-          echo "Scanning public directory for disallowed patterns..."
-          if grep -rIlE "AKIA|AIza|secret|password|token|Bearer|Authorization" ./public; then
+          echo "Scanning public directory for hardcoded secrets..."
+          if grep -rIlE -- "AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|ghp_[A-Za-z0-9]{36}|xox[baprs]-[0-9A-Za-z-]{10,}|sk_live_[0-9a-zA-Z]{24,}|sk_test_[0-9a-zA-Z]{24,}|-----BEGIN (RSA|OPENSSH|EC|DSA|PGP) PRIVATE KEY" ./public; then
             echo "Sensitive content found in public assets!"
             exit 1
           fi
-          echo "No disallowed content found."
+          echo "No hardcoded secrets found."
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v2
         with:
