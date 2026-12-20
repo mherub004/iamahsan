@@ -4,7 +4,6 @@ import gatsby from '../assets/gatsby.png'
 import github from '../assets/nav-github.png'
 import { Mail } from '../assets/Mail'
 import { Rss } from '../assets/Rss'
-import { Heart } from '../assets/Heart'
 import { SocialIcon } from 'react-social-icons'
 import { LinkedIn } from '../assets/LinkedIn'
 import { Discord } from '../assets/Discord'
@@ -58,9 +57,6 @@ export const Footer = () => {
             </a>
           ))}
         </nav>
-        <div className="footer-made-by">
-          Made with <Heart size={14} /> by Mherub Ahsan
-        </div>
       </section>
     </footer>
   )
