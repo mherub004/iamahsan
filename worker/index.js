@@ -1,69 +1,259 @@
 // iamahsan.org — Cloudflare Worker with static assets.
 // Serves the Gatsby `public/` build from the ASSETS binding.
 // Admin API routes (/admin/*) are handled by the separate iamahsan-worker.
+//
+// Human verification: HTML navigations are gated behind a server-side
+// Turnstile challenge. Unverified visitors get a challenge page; once they
+// pass, a signed (HMAC) HttpOnly cookie is set and the real site is served.
+// Known search-engine crawlers are let through to preserve SEO.
 
-// Simple in‑memory rate‑limit for Turnstile verification (IP‑based)
+const SITEKEY = '0x4AAAAAAGZiT1XMNV3RoWO4';
+const VERIFY_ENDPOINT = '/api/verify-turnstile';
+const COOKIE_NAME = 'cf_verified';
+const COOKIE_TTL_SEC = 7 * 24 * 60 * 60; // 7 days
+const COOKIE_VERSION = 'v1';
+
+// Simple in-memory rate-limit for Turnstile verification (IP-based)
 const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
 const MAX_ATTEMPTS = 5; // max verification attempts per IP per window
 const rateMap = new Map(); // ip -> { count, first }
 
-// Maximum entries to keep in the rate‑limit map (prevent unbounded memory use)
+// Maximum entries to keep in the rate-limit map (prevent unbounded memory use)
 const MAX_RATE_MAP_SIZE = 10_000;
-// Limit cleanup work per request to avoid long loops
-const CLEANUP_BATCH = 100;
 
 /**
- * Remove stale entries (older than the rate‑limit window) from rateMap.
- * Stops after CLEANUP_BATCH deletions to keep the operation O(1) per request.
+ * Remove ALL stale entries (older than the rate-limit window) from rateMap.
+ * Bounded by construction: entries only live for RATE_LIMIT_WINDOW_MS, and the
+ * map is hard-capped at MAX_RATE_MAP_SIZE. Sweeping fully on each insertion
+ * keeps the map from ever growing beyond the cap.
  */
 function cleanUpRateMap(now) {
-  let removed = 0;
   for (const [k, e] of rateMap.entries()) {
     if (now - e.first > RATE_LIMIT_WINDOW_MS) {
       rateMap.delete(k);
-      removed++;
-      if (removed >= CLEANUP_BATCH) break;
     }
   }
+}
+
+// ---------------------------------------------------------------------------
+// Signed cookie helpers (HMAC-SHA256). The value is
+//   v1:<expiryUnixSeconds>.<hexSignature>
+// Signed with the Turnstile secret, so clients cannot forge a valid cookie.
+// ---------------------------------------------------------------------------
+async function hmacKey(secret) {
+  return crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign', 'verify']
+  );
+}
+
+function toHex(bytes) {
+  return [...new Uint8Array(bytes)]
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function signValue(value, secret) {
+  const key = await hmacKey(secret);
+  const sig = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    new TextEncoder().encode(value)
+  );
+  return `${value}.${toHex(sig)}`;
+}
+
+async function verifySignedValue(signed, secret) {
+  const dot = signed.lastIndexOf('.');
+  if (dot <= 0) return false;
+  const value = signed.slice(0, dot);
+  const sigHex = signed.slice(dot + 1);
+  if (!/^[0-9a-f]{64}$/.test(sigHex)) return false;
+  const key = await hmacKey(secret);
+  const expected = await crypto.subtle.sign(
+    'HMAC',
+    key,
+    new TextEncoder().encode(value)
+  );
+  const a = toHex(expected);
+  let diff = a.length ^ sigHex.length;
+  for (let i = 0; i < a.length && i < sigHex.length; i++) {
+    diff |= a.charCodeAt(i) ^ sigHex.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function parseCookies(header) {
+  const out = {};
+  if (!header) return out;
+  for (const part of header.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim();
+      out[k] = decodeURIComponent(v);
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Challenge page (self-contained; served by the Worker, no static assets)
+// ---------------------------------------------------------------------------
+function challengePage(returnTo) {
+  const safeReturnTo = encodeURIComponent(returnTo || '/');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Just a moment… | iamahsan.org</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0f1115; color: #e8e8ec;
+  }
+  .card {
+    width: min(420px, 92vw); padding: 2.4rem 2rem; text-align: center;
+    background: #16181d; border: 1px solid #2a2c34; border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0,0,0,.5);
+  }
+  .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #1c1f26; color: #fede91; font-size: 1.5rem;
+  }
+  h1 { margin: 1rem 0 .25rem; font-size: 1.15rem; font-weight: 600; }
+  p.sub { color: #9aa; font-size: .9rem; margin-bottom: 1.2rem; }
+  .spinner {
+    width: 34px; height: 34px; margin: 0 auto 1.2rem; border-radius: 50%;
+    border: 3px solid #333; border-top-color: #fede91;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .widget { display: flex; justify-content: center; margin-bottom: 1.2rem; }
+  .note { color: #9aa; font-size: .8rem; line-height: 1.5; }
+  .foot { margin-top: 1rem; font-size: .75rem; letter-spacing: .4px;
+          text-transform: uppercase; color: #8a8a95; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="mark">✦</div>
+    <h1>Checking your browser</h1>
+    <p class="sub" id="status">Verifying you are human…</p>
+    <div class="spinner" id="spin"></div>
+    <div class="widget"><div class="cf-turnstile" data-sitekey="${SITEKEY}" data-theme="dark"></div></div>
+    <p class="note">This site is protected by Cloudflare Turnstile. Please complete the challenge to continue.</p>
+    <p class="foot">☁ Cloudflare</p>
+  </div>
+  <!--
+    Note on SRI: Turnstile's api.js is served from Cloudflare's own CDN and
+    302-redirects to a version-rotated URL (e.g. /g/<hash>/api.js). Per
+    Cloudflare docs, proxying/caching this file breaks Turnstile when updates
+    are released, so Subresource Integrity is intentionally NOT pinned here;
+    the script is served by the same vendor that provides the security feature.
+  -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>
+    window.__RETURN_TO = "${safeReturnTo}";
+    const widget = document.querySelector('.cf-turnstile');
+    function fail() {
+      document.getElementById('status').textContent = 'Verification failed. Please try again.';
+      setTimeout(function(){ location.reload(); }, 1500);
+    }
+    window.turnstileReady = function () {
+      window.turnstile.render(widget, {
+        sitekey: "${SITEKEY}",
+        theme: 'dark',
+        callback: function (token) {
+          document.getElementById('status').textContent = 'Verified — loading…';
+          document.getElementById('spin').style.display = 'none';
+          fetch("${VERIFY_ENDPOINT}", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token })
+          }).then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (data && data.ok) {
+                window.location.href = window.__RETURN_TO || '/';
+              } else { fail(); }
+            })
+            .catch(fail);
+        },
+        'expired-callback': fail,
+        'error-callback': fail
+      });
+    };
+    if (window.turnstile) { window.turnstileReady(); }
+    else {
+      var prev = window.onload; window.onload = function(){ if (prev) prev(); window.turnstileReady(); };
+    }
+  </script>
+</body>
+</html>`;
+}
+
+// ---------------------------------------------------------------------------
+// Known search-engine crawlers (let through for SEO)
+// ---------------------------------------------------------------------------
+const CRAWLERS =
+  /googlebot|bingbot|duckduckbot|baiduspider|yandex|slurp|facebookexternalhit|twitterbot|linkedinbot|applebot|petalbot|ahrefsbot|semrushbot|archive\.org|gptbot|ccbot/i;
+
+function isCrawler(ua) {
+  return !!ua && CRAWLERS.test(ua);
+}
+
+// A page navigation (as opposed to a static asset) -> gate it.
+function isPageRequest(url, accept) {
+  if (url.pathname.startsWith('/api/')) return false;
+  if (/\.(js|css|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|otf|eot|map|json|xml|txt|webmanifest)$/i.test(url.pathname)) {
+    return false;
+  }
+  return !!accept && accept.includes('text/html');
 }
 
 export default {
   async fetch(request, env) {
     try {
-      // Bot Management: block low‑score traffic (score 0‑100, lower = more bot‑like)
+      const url = new URL(request.url);
+
+      // Bot Management: block low-score traffic (score 0-100, lower = more bot-like)
       const botScore = request.cf?.botScore ?? 99;
       if (botScore < 30) {
         return new Response('Bot detected', { status: 403 });
       }
 
-      // Turnstile verification endpoint with IP rate limiting, cleanup, and token validation
-      const url = new URL(request.url);
-      if (request.method === 'POST' && url.pathname === '/api/verify-turnstile') {
-        // Clean up stale entries (bounded) before checking
+      // Turnstile verification endpoint
+      if (request.method === 'POST' && url.pathname === VERIFY_ENDPOINT) {
         const now = Date.now();
         cleanUpRateMap(now);
-        // Ensure map does not exceed maximum size
         if (rateMap.size >= MAX_RATE_MAP_SIZE) {
-          return new Response(JSON.stringify({ ok: false, error: 'Rate limit map full' }), {
-            status: 429,
-            headers: { 'Content-Type': 'application/json' },
-          });
+          return new Response(
+            JSON.stringify({ ok: false, error: 'Rate limit map full' }),
+            { status: 429, headers: { 'Content-Type': 'application/json' } }
+          );
         }
 
-        // Get client IP from trusted header only
-        const ip = request.headers.get('CF-Connecting-IP') || request.cf?.clientTcpIp;
+        const ip =
+          request.headers.get('CF-Connecting-IP') || request.cf?.clientTcpIp;
         if (!ip) {
-          return new Response(JSON.stringify({ ok: false, error: 'Unable to determine client IP' }), {
-            status: 400,
-            headers: { 'Content-Type': 'application/json' },
-          });
+          return new Response(
+            JSON.stringify({ ok: false, error: 'Unable to determine client IP' }),
+            { status: 400, headers: { 'Content-Type': 'application/json' } }
+          );
         }
 
         // Rate limiting per IP
         const entry = rateMap.get(ip);
         if (entry) {
           if (now - entry.first > RATE_LIMIT_WINDOW_MS) {
-            // Reset window
             entry.count = 1;
             entry.first = now;
           } else {
@@ -74,22 +264,26 @@ export default {
         }
         const current = rateMap.get(ip);
         if (current.count > MAX_ATTEMPTS) {
-          return new Response(JSON.stringify({ ok: false, error: 'Rate limit exceeded' }), {
-            status: 429,
-            headers: { 'Content-Type': 'application/json' },
-          });
+          return new Response(
+            JSON.stringify({ ok: false, error: 'Rate limit exceeded' }),
+            { status: 429, headers: { 'Content-Type': 'application/json' } }
+          );
         }
 
         // Validate token format
         const { token } = await request.json();
-        if (typeof token !== 'string' || token.length > 256 || !/^[A-Za-z0-9_-]+$/.test(token)) {
-          return new Response(JSON.stringify({ ok: false, error: 'Invalid token' }), {
-            status: 400,
-            headers: { 'Content-Type': 'application/json' },
-          });
+        if (
+          typeof token !== 'string' ||
+          token.length > 256 ||
+          !/^[A-Za-z0-9_-]+$/.test(token)
+        ) {
+          return new Response(
+            JSON.stringify({ ok: false, error: 'Invalid token' }),
+            { status: 400, headers: { 'Content-Type': 'application/json' } }
+          );
         }
 
-        // Forward to Cloudflare Turnstile verification (URL‑encoded safely)
+        // Forward to Cloudflare Turnstile verification (URL-encoded safely)
         const secret = env.TURNSTILE_SECRET; // must be set via `wrangler secret`
         const params = new URLSearchParams({ secret, response: token });
         const verifyRes = await fetch(
@@ -101,9 +295,15 @@ export default {
           }
         );
         const result = await verifyRes.json();
-        if (result.success) {
-          // Set a verification cookie so returning visitors skip the challenge.
-          const cookie = `cf_verified=1; Path=/; Max-Age=604800; Secure; SameSite=Lax`;
+
+        if (result.success && secret) {
+          // Issue a signed, HttpOnly cookie so returning visitors skip the challenge.
+          const exp = Math.floor(Date.now() / 1000) + COOKIE_TTL_SEC;
+          const signed = await signValue(
+            `${COOKIE_VERSION}:${exp}`,
+            secret
+          );
+          const cookie = `${COOKIE_NAME}=${signed}; Path=/; Max-Age=${COOKIE_TTL_SEC}; Secure; HttpOnly; SameSite=Strict`;
           return new Response(JSON.stringify({ ok: true }), {
             status: 200,
             headers: {
@@ -112,36 +312,73 @@ export default {
             },
           });
         }
-        return new Response(JSON.stringify({ ok: false }), { status: 403, headers: { 'Content-Type': 'application/json' } });
+        return new Response(JSON.stringify({ ok: false }), {
+          status: 403,
+          headers: { 'Content-Type': 'application/json' },
+        });
       }
 
-      // Existing static asset handling
-      if (request.method === "OPTIONS") {
+      // CORS preflight
+      if (request.method === 'OPTIONS') {
         return new Response(null, {
           status: 204,
           headers: {
-            "Access-Control-Allow-Origin": "https://iamahsan.org",
-            "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-            "Access-Control-Allow-Headers": "Content-Type, Authorization",
+            'Access-Control-Allow-Origin': 'https://iamahsan.org',
+            'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS, POST',
+            'Access-Control-Allow-Headers': 'Content-Type, Authorization',
           },
         });
       }
 
-      if (request.method !== "GET" && request.method !== "HEAD") {
-        return new Response("Method Not Allowed", { status: 405 });
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response('Method Not Allowed', { status: 405 });
       }
 
+      // Server-side verification gate for HTML page navigations.
+      const accept = request.headers.get('Accept') || '';
+      const ua = request.headers.get('User-Agent') || '';
+      if (isPageRequest(url, accept) && !isCrawler(ua)) {
+        const cookies = parseCookies(request.headers.get('Cookie'));
+        const cookieVal = cookies[COOKIE_NAME];
+        let valid = false;
+        if (cookieVal && env.TURNSTILE_SECRET) {
+          const parts = cookieVal.split('.');
+          if (parts.length === 2) {
+            const value = parts[0];
+            const exp = parseInt(value.split(':')[1], 10);
+            if (
+              value.startsWith(`${COOKIE_VERSION}:`) &&
+              Number.isFinite(exp) &&
+              exp > Math.floor(Date.now() / 1000) &&
+              (await verifySignedValue(cookieVal, env.TURNSTILE_SECRET))
+            ) {
+              valid = true;
+            }
+          }
+        }
+        if (!valid) {
+          return new Response(challengePage(url.pathname + url.search), {
+            status: 403,
+            headers: {
+              'Content-Type': 'text/html; charset=utf-8',
+              'Cache-Control': 'no-store',
+            },
+          });
+        }
+      }
+
+      // Existing static asset handling
       if (env.ASSETS) {
         return await env.ASSETS.fetch(request);
       }
-      return new Response("Not found", { status: 404 });
+      return new Response('Not found', { status: 404 });
     } catch (e) {
       console.error(e);
       return new Response(
-        JSON.stringify({ error: "Internal server error" }),
+        JSON.stringify({ error: 'Internal server error' }),
         {
           status: 500,
-          headers: { "Content-Type": "application/json" },
+          headers: { 'Content-Type': 'application/json' },
         }
       );
     }
