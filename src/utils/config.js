@@ -10,6 +10,9 @@ const config = {
     'https://www.linkedin.com/in/mherub-ahsan-27967b117',
     'mailto:mherub.diu.cse@gmail.com',
   ],
+  turnstileSiteKey: '0x4AAAAAAGZiT1XMNV3RoWO4',
+  turnstileEndpoint: '/api/verify-turnstile',
+  verificationCookie: 'cf_verified',
 }
 
 export default config

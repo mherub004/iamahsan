@@ -5,6 +5,8 @@ import favicon from '../assets/nav-floppy.png'
 import { Navigation } from './Navigation'
 import { Footer } from './Footer'
 import { Sidebar } from './Sidebar'
+import { VerificationGate } from './VerificationGate'
+import { CookieConsent } from './CookieConsent'
 import config from '../utils/config'
 
 import '../styles/style.css'
@@ -58,37 +60,41 @@ export const Layout = ({ data, location, children }) => {
   }, [])
 
   return (
-    <div>
-      <Helmet htmlAttributes={{ lang: 'en' }}>
-        <link rel="shortcut icon" type="image/png" href={favicon} />
-        {location?.pathname && (
-          <link
-            rel="canonical"
-            href={`${config.siteUrl}${location.pathname}`}
-          />
-        )}
-      </Helmet>
+    <VerificationGate>
+      <div>
+        <Helmet htmlAttributes={{ lang: 'en' }}>
+          <link rel="shortcut icon" type="image/png" href={favicon} />
+          {location?.pathname && (
+            <link
+              rel="canonical"
+              href={`${config.siteUrl}${location.pathname}`}
+            />
+          )}
+        </Helmet>
 
-      <div id="layout" className="layout">
-        <Navigation
-          handleUpdateTheme={handleUpdateTheme}
-          theme={theme}
-          currentColor={currentColor}
-          setCurrentColor={setCurrentColor}
-        />
-        <Sidebar
-          handleUpdateTheme={handleUpdateTheme}
-          theme={theme}
-          currentColor={currentColor}
-          setCurrentColor={setCurrentColor}
-        />
-        <div className="main-wrapper">
-          <div className={`main-container ${isNote ? 'is-note' : ''}`}>
-            {children}
+        <div id="layout" className="layout">
+          <Navigation
+            handleUpdateTheme={handleUpdateTheme}
+            theme={theme}
+            currentColor={currentColor}
+            setCurrentColor={setCurrentColor}
+          />
+          <Sidebar
+            handleUpdateTheme={handleUpdateTheme}
+            theme={theme}
+            currentColor={currentColor}
+            setCurrentColor={setCurrentColor}
+          />
+          <div className="main-wrapper">
+            <div className={`main-container ${isNote ? 'is-note' : ''}`}>
+              {children}
+            </div>
+            <Footer />
           </div>
-          <Footer />
         </div>
+
+        <CookieConsent />
       </div>
-    </div>
+    </VerificationGate>
   )
 }

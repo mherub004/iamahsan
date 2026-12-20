@@ -102,7 +102,15 @@ export default {
         );
         const result = await verifyRes.json();
         if (result.success) {
-          return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+          // Set a verification cookie so returning visitors skip the challenge.
+          const cookie = `cf_verified=1; Path=/; Max-Age=604800; Secure; SameSite=Lax`;
+          return new Response(JSON.stringify({ ok: true }), {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json',
+              'Set-Cookie': cookie,
+            },
+          });
         }
         return new Response(JSON.stringify({ ok: false }), { status: 403, headers: { 'Content-Type': 'application/json' } });
       }

@@ -2705,3 +2705,189 @@ a.footer-link {
 .gatsby-resp-image-wrapper {
   margin: 2rem 0;
 }
+
+/* ==========================================================================
+   Verification Gate (Turnstile challenge overlay)
+   ========================================================================== */
+.vg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--color-background, #111);
+  color: var(--color-text, #eee);
+  font-family: var(--font-family, inherit);
+}
+
+.vg-card {
+  width: min(420px, 100%);
+  padding: 2.2rem 2rem;
+  border: 1px solid var(--color-border-card, #333);
+  border-radius: 14px;
+  background: var(--color-background-alternate, #16181d);
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.vg-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: var(--color-primary, #fede91);
+  background: var(--color-background-code, #1c1f26);
+}
+
+.vg-title {
+  margin: 0.9rem 0 0.2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--color-text-emphasized, #fff);
+}
+
+.vg-subtitle {
+  margin: 0 0 1.1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #9aa);
+}
+
+.vg-spinner-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.vg-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border, #3a3a44);
+  border-top-color: var(--color-primary, #fede91);
+  animation: vg-spin 0.8s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.vg-spinner.is-done {
+  animation: none;
+  border-color: var(--color-green, #94d294);
+  color: var(--color-green, #94d294);
+}
+
+@keyframes vg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vg-widget {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.vg-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted, #9aa);
+  line-height: 1.5;
+}
+
+.vg-foot {
+  margin: 1rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #8a8a95);
+}
+
+.vg-cloud {
+  margin-right: 0.25rem;
+}
+
+/* ==========================================================================
+   Cookie consent banner
+   ========================================================================== */
+.cc-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  padding: 1rem 1.2rem;
+  background: var(--color-background-navbar, #16181d);
+  border-top: 1px solid var(--color-border-card, #333);
+  color: var(--color-text, #eee);
+  font-family: var(--font-family, inherit);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.cc-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.cc-text {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-muted, #bcc);
+}
+
+.cc-text strong {
+  color: var(--color-text-emphasized, #fff);
+}
+
+.cc-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.cc-btn {
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--color-border-button, #fede91);
+  background: var(--color-background-button, transparent);
+  color: var(--color-text-button, #fede91);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cc-btn:hover {
+  background: var(--color-background-button-hover, #fede91);
+  color: var(--color-text-button-hover, #16181d);
+}
+
+.cc-btn-primary {
+  background: var(--color-background-button-hover, #fede91);
+  color: var(--color-text-button-hover, #16181d);
+  border-color: transparent;
+}
+
+.cc-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-spinner {
+    animation: none;
+  }
+}
