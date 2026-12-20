@@ -5,6 +5,7 @@ import favicon from '../assets/nav-floppy.png'
 import { Navigation } from './Navigation'
 import { Footer } from './Footer'
 import { Sidebar } from './Sidebar'
+import { CookieConsent } from './CookieConsent'
 import config from '../utils/config'
 
 import '../styles/style.css'
@@ -89,6 +90,8 @@ export const Layout = ({ data, location, children }) => {
           <Footer />
         </div>
       </div>
+
+      <CookieConsent />
     </div>
   )
 }

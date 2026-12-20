@@ -2705,3 +2705,76 @@ a.footer-link {
 .gatsby-resp-image-wrapper {
   margin: 2rem 0;
 }
+
+/* ==========================================================================
+   Cookie consent banner
+   ========================================================================== */
+.cc-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  padding: 1rem 1.2rem;
+  background: var(--color-background-navbar, #16181d);
+  border-top: 1px solid var(--color-border-card, #333);
+  color: var(--color-text, #eee);
+  font-family: var(--font-family, inherit);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.cc-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.cc-text {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-muted, #bcc);
+}
+
+.cc-text strong {
+  color: var(--color-text-emphasized, #fff);
+}
+
+.cc-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.cc-btn {
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--color-border-button, #fede91);
+  background: var(--color-background-button, transparent);
+  color: var(--color-text-button, #fede91);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cc-btn:hover {
+  background: var(--color-background-button-hover, #fede91);
+  color: var(--color-text-button-hover, #16181d);
+}
+
+.cc-btn-primary {
+  background: var(--color-background-button-hover, #fede91);
+  color: var(--color-text-button-hover, #16181d);
+  border-color: transparent;
+}
+
+.cc-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
