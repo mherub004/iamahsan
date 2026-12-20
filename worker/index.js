@@ -189,11 +189,15 @@ function challengePage(returnTo) {
           }).then(function (r) { return r.json(); })
             .then(function (data) {
               if (data && data.ok) {
+                // Only redirect to a safe relative path (starts with "/" but not "//").
+                var target = '/';
                 try {
-                  window.location.href = decodeURIComponent(window.__RETURN_TO || '') || '/';
-                } catch (_) {
-                  window.location.href = '/';
-                }
+                  var decoded = decodeURIComponent(window.__RETURN_TO || '');
+                  if (decoded.indexOf('/') === 0 && decoded.indexOf('//') !== 0) {
+                    target = decoded;
+                  }
+                } catch (_) { /* fall through to "/" */ }
+                window.location.href = target;
               } else { fail(); }
             })
             .catch(fail);
