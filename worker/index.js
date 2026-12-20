@@ -7,7 +7,7 @@
 // pass, a signed (HMAC) HttpOnly cookie is set and the real site is served.
 // Known search-engine crawlers are let through to preserve SEO.
 
-const SITEKEY = '0x4AAAAAAGZiT1XMNV3RoWO4';
+const SITEKEY = '0x4AAAAAAG5NNti0lsBK__WJ';
 const VERIFY_ENDPOINT = '/api/verify-turnstile';
 const COOKIE_NAME = 'cf_verified';
 const COOKIE_TTL_SEC = 7 * 24 * 60 * 60; // 7 days
