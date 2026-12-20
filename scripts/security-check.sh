@@ -1,21 +1,36 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Patterns that may indicate hard‑coded secrets or credentials.
-PATTERNS="AKIA|AIza|secret|password|token|Bearer|Authorization"
+# High-entropy secret patterns (industry-standard, like gitleaks/trufflehog):
+#   - AWS access key IDs
+#   - Google API keys
+#   - GitHub personal access tokens
+#   - Slack tokens
+#   - Stripe live/test keys
+#   - Private key blocks (RSA/OpenSSH/EC/DSA/PGP)
+#   - Inline assignments of secrets to env-like names (catches accidental hardcoding)
+# This deliberately does NOT match plain words like "token"/"secret" in comments,
+# CSS theme variables, GitHub Actions `secrets.*` references, or HTTP header names,
+# which produced false positives that broke CI.
+PATTERNS='AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|ghp_[A-Za-z0-9]{36}|gho_[A-Za-z0-9]{36}|ghu_[A-Za-z0-9]{36}|ghs_[A-Za-z0-9]{36}|xox[baprs]-[0-9A-Za-z-]{10,}|sk_live_[0-9a-zA-Z]{24,}|sk_test_[0-9a-zA-Z]{24,}|-----BEGIN (RSA|OPENSSH|EC|DSA|PGP) PRIVATE KEY|(password|passwd|secret|api[_-]?key|access[_-]?key|client[_-]?secret|token)[[:space:]]*[=:][[:space:]]*["'"'"']?[A-Za-z0-9_\-]{12,}["'"'"']?'
 
-# Find files containing potential secret patterns, excluding node_modules, .git, and the known safe worker file.
-# We list only file names to avoid leaking potential secret values.
-matches=$(grep -rIlE "$PATTERNS" . \
-    --exclude-dir=node_modules \
-    --exclude-dir=.git \
-    --exclude=worker/index.js \
-    --no-follow-symlinks || true)
+# Find files that may contain hardcoded secrets, excluding node_modules, .git,
+# the Gatsby build cache (.cache), the build output (public, scanned separately
+# by the deploy workflow's artifact validation), and the known safe worker file.
+# -prune stops find from descending into the big excluded dirs (keeps the scan
+# fast and bounded). Oversized files (>10 MB) are skipped. We filter out
+# symbolic links (avoiding symlink traversal attacks) and pass `--` to grep to
+# stop option parsing (preventing injection via filenames). Only a count is
+# printed to avoid leaking file paths.
+matches=$(find . -type d \( -name node_modules -o -name .git -o -name .cache -o -name public \) -prune -o -type f -not -type l \
+    -size -10M \
+    -not -path './worker/index.js' \
+    -exec grep -lI -E -- "$PATTERNS" {} + 2>/dev/null | sort -u || true)
 
 if [[ -n "$matches" ]]; then
   count=$(echo "$matches" | wc -l)
-  echo "⚠️ Potential secret pattern detected in $count file(s)."
+  echo "⚠️ Potential hardcoded secret detected in $count file(s)."
   exit 1
 fi
 
-echo "✅ No secret patterns found."
+echo "✅ No hardcoded secrets found."

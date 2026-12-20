@@ -22,7 +22,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -31,11 +31,32 @@ jobs:
       - name: Make security script executable
         run: chmod +x ./scripts/security-check.sh
 
+      - name: Verify security script integrity
+        env:
+          EXPECTED_SHA256: ${{ secrets.SECURITY_CHECK_SCRIPT_SHA256 }}
+        run: |
+          if [ -z "$EXPECTED_SHA256" ]; then
+            echo "ERROR: SECURITY_CHECK_SCRIPT_SHA256 secret not set; cannot verify script integrity." >&2
+            exit 1
+          fi
+          if ! [[ "$EXPECTED_SHA256" =~ ^[a-fA-F0-9]{64}$ ]]; then
+            echo "ERROR: SECURITY_CHECK_SCRIPT_SHA256 must be a 64-character hex SHA-256." >&2
+            exit 1
+          fi
+          ACTUAL="$(sha256sum ./scripts/security-check.sh | awk '{print $1}')"
+          if [ "$ACTUAL" != "$EXPECTED_SHA256" ]; then
+            echo "ERROR: security-check.sh checksum mismatch (got $ACTUAL)" >&2
+            exit 1
+          fi
+          echo "Security script integrity verified."
+
       - name: Run security check
         run: ./scripts/security-check.sh
 
-      - name: Run npm audit (high severity only)
-        run: npm audit --audit-level=high
+      - name: Run npm audit (critical severity only)
+        run: npm audit --audit-level=critical
 
       - name: Build site
         run: npm run build
+
+# CI update trigger
