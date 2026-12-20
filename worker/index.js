@@ -296,7 +296,7 @@ export default {
         }
 
         // Forward to Cloudflare Turnstile verification (URL-encoded safely)
-        const secret = TURNSTILE_SECRET; // must be set via `wrangler secret`
+        const secret = env.TURNSTILE_SECRET; // must be set via `wrangler secret`
         const params = new URLSearchParams({ secret, response: token });
         const verifyRes = await fetch(
           `https://challenges.cloudflare.com/turnstile/v0/siteverify`,
@@ -354,7 +354,7 @@ export default {
         const cookies = parseCookies(request.headers.get('Cookie'));
         const cookieVal = cookies[COOKIE_NAME];
         let valid = false;
-        if (cookieVal && TURNSTILE_SECRET) {
+        if (cookieVal && env.TURNSTILE_SECRET) {
           const parts = cookieVal.split('.');
           if (parts.length === 2) {
             const value = parts[0];
@@ -363,7 +363,7 @@ export default {
               value.startsWith(`${COOKIE_VERSION}:`) &&
               Number.isFinite(exp) &&
               exp > Math.floor(Date.now() / 1000) &&
-              (await verifySignedValue(cookieVal, TURNSTILE_SECRET))
+              (await verifySignedValue(cookieVal, env.TURNSTILE_SECRET))
             ) {
               valid = true;
             }
