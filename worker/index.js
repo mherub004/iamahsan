@@ -156,7 +156,7 @@ function challengePage(returnTo) {
     <h1>Checking your browser</h1>
     <p class="sub" id="status">Verifying you are human…</p>
     <div class="spinner" id="spin"></div>
-    <div class="widget"><div class="cf-turnstile" data-sitekey="${SITEKEY}" data-theme="dark"></div></div>
+    <div class="widget"><div id="turnstile-widget"></div></div>
     <p class="note">This site is protected by Cloudflare Turnstile. Please complete the challenge to continue.</p>
     <p class="foot">☁ Cloudflare</p>
   </div>
@@ -170,7 +170,7 @@ function challengePage(returnTo) {
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
     window.__RETURN_TO = "${safeReturnTo}";
-    const widget = document.querySelector('.cf-turnstile');
+    const widget = document.getElementById('turnstile-widget');
     function fail() {
       document.getElementById('status').textContent = 'Verification failed. Please try again.';
       setTimeout(function(){ location.reload(); }, 1500);
@@ -189,7 +189,15 @@ function challengePage(returnTo) {
           }).then(function (r) { return r.json(); })
             .then(function (data) {
               if (data && data.ok) {
-                window.location.href = window.__RETURN_TO || '/';
+                // Only redirect to a safe relative path (starts with "/" but not "//").
+                var target = '/';
+                try {
+                  var decoded = decodeURIComponent(window.__RETURN_TO || '');
+                  if (decoded.indexOf('/') === 0 && decoded.indexOf('//') !== 0) {
+                    target = decoded;
+                  }
+                } catch (_) { /* fall through to "/" */ }
+                window.location.href = target;
               } else { fail(); }
             })
             .catch(fail);
