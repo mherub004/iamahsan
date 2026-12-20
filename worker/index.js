@@ -20,21 +20,18 @@ const rateMap = new Map(); // ip -> { count, first }
 
 // Maximum entries to keep in the rate-limit map (prevent unbounded memory use)
 const MAX_RATE_MAP_SIZE = 10_000;
-// Bound cleanup work per request so a full sweep can never become a DoS vector
-const CLEANUP_BATCH = 100;
 
 /**
- * Remove a bounded batch of stale entries (older than the rate-limit window).
- * Runs in O(CLEANUP_BATCH) worst case per request; combined with the hard cap
- * (MAX_RATE_MAP_SIZE) the map stays bounded without a per-request full sweep.
+ * Remove all stale entries (older than the rate-limit window) from rateMap.
+ * This is inherently bounded: the map is hard-capped at MAX_RATE_MAP_SIZE, so
+ * the sweep runs at most ~10k iterations (O(cap)) and can never be an
+ * unbounded DoS vector. Sweeping fully on each verification request guarantees
+ * the size check below only ever counts active (non-stale) entries.
  */
 function cleanUpRateMap(now) {
-  let removed = 0;
   for (const [k, e] of rateMap.entries()) {
     if (now - e.first > RATE_LIMIT_WINDOW_MS) {
       rateMap.delete(k);
-      removed++;
-      if (removed >= CLEANUP_BATCH) break;
     }
   }
 }
