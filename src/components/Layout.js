@@ -61,6 +61,13 @@ export const Layout = ({ data, location, children }) => {
   return (
     <div>
       <Helmet htmlAttributes={{ lang: 'en' }}>
+          {/* Organization schema for Google */}
+          <script type="application/ld+json">{`{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "url": "https://iamahsan.org",
+  "logo": "https://iamahsan.org/static/logo.png"
+}`}</script>
           {/* Open Graph / Twitter meta tags for rich previews */}
           <meta property="og:title" content="Mherub Ahsan's Website" />
           <meta property="og:description" content="IT systems, cloud engineering, and practical AI. Notes and projects from Mherub Ahsan." />
