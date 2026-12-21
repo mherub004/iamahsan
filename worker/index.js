@@ -167,7 +167,7 @@ function challengePage(returnTo) {
     are released, so Subresource Integrity is intentionally NOT pinned here;
     the script is served by the same vendor that provides the security feature.
   -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
   <script>
     window.__RETURN_TO = "${safeReturnTo}";
     const widget = document.getElementById('turnstile-widget');
