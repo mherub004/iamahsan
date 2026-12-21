@@ -12,6 +12,7 @@ const VERIFY_ENDPOINT = '/api/verify-turnstile';
 const COOKIE_NAME = 'cf_verified';
 const COOKIE_TTL_SEC = 7 * 24 * 60 * 60; // 7 days
 const COOKIE_VERSION = 'v1';
+const EXPECTED_HOSTNAMES = new Set(['iamahsan.org', 'www.iamahsan.org']);
 
 // Simple in-memory rate-limit for Turnstile verification (IP-based)
 const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
@@ -157,6 +158,7 @@ function challengePage(returnTo) {
     <h1>Checking your browser</h1>
     <p class="sub" id="status">Verifying you are human…</p>
     <div class="spinner" id="spin"></div>
+            <button id="retry-btn" style="display:none;margin-top:0.5rem;">Retry</button>
     <div class="widget"><div id="turnstile-widget"></div></div>
     <p class="note">This site is protected by Cloudflare Turnstile. Please complete the challenge to continue.</p>
     <p class="foot">☁ Cloudflare</p>
@@ -168,9 +170,19 @@ function challengePage(returnTo) {
     are released, so Subresource Integrity is intentionally NOT pinned here;
     the script is served by the same vendor that provides the security feature.
   -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer onerror="onTurnstileScriptError()"></script>
   <script>
     window.__RETURN_TO = "${safeReturnTo}";
+          // Turnstile load handlers
+          function onTurnstileLoad() {
+            if (window.turnstileReady) window.turnstileReady();
+          }
+          function onTurnstileScriptError() {
+            const statusEl = document.getElementById('status');
+            if (statusEl) statusEl.textContent = 'Verification script failed to load. Please retry.';
+            const retryBtn = document.getElementById('retry-btn');
+            if (retryBtn) retryBtn.style.display = 'inline-block';
+          }
     const widget = document.getElementById('turnstile-widget');
     function fail() {
       document.getElementById('status').textContent = 'Verification failed. Please try again.';
@@ -247,7 +259,8 @@ export default {
 
       // Bot Management: block low-score traffic (score 0-100, lower = more bot-like)
       const botScore = request.cf?.botScore ?? 99;
-      if (botScore < 30) {
+      // Allow verification endpoint even for low bot scores so visitors can complete Turnstile.
+      if (botScore < 30 && !(request.method === 'POST' && url.pathname === VERIFY_ENDPOINT)) {
         return new Response('Bot detected', { status: 403 });
       }
 
@@ -295,8 +308,8 @@ export default {
         const { token } = await request.json();
         if (
           typeof token !== 'string' ||
-          token.length > 256 ||
-          !/^[A-Za-z0-9_-]+$/.test(token)
+          token.length === 0 ||
+          token.length > 2048
         ) {
           return new Response(
             JSON.stringify({ ok: false, error: 'Invalid token' }),
@@ -305,21 +318,46 @@ export default {
         }
 
         // Forward to Cloudflare Turnstile verification (URL-encoded safely)
-          console.log('Turnstile verification: secret present', !!secret);
         const secret = env.TURNSTILE_SECRET; // must be set via `wrangler secret`
         const params = new URLSearchParams({ secret, response: token });
-        const verifyRes = await fetch(
-          `https://challenges.cloudflare.com/turnstile/v0/siteverify`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: params.toString(),
-          }
-        );
+        // Abortable fetch with timeout (10 seconds)
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        let verifyRes;
+        try {
+          verifyRes = await fetch(
+            `https://challenges.cloudflare.com/turnstile/v0/siteverify`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: params.toString(),
+              signal: controller.signal,
+            }
+          );
+        } catch (e) {
+          clearTimeout(timeoutId);
+          console.error('Siteverify request failed', e);
+          return new Response(JSON.stringify({ ok: false, error: 'Verification request failed' }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        clearTimeout(timeoutId);
+        if (!verifyRes.ok) {
+          console.error('Siteverify HTTP error', verifyRes.status);
+          return new Response(JSON.stringify({ ok: false, error: 'Verification request error' }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
         const result = await verifyRes.json();
-          console.log('Turnstile siteverify response', result);
+        console.log('Turnstile siteverify response', result);
 
         if (result.success && secret) {
+          if (!EXPECTED_HOSTNAMES.has(result.hostname)) {
+            console.error('Unexpected hostname in Turnstile verification', result.hostname);
+            return new Response(JSON.stringify({ ok: false, error: 'Hostname mismatch' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
+          }
           // Issue a signed, HttpOnly cookie so returning visitors skip the challenge.
           const exp = Math.floor(Date.now() / 1000) + COOKIE_TTL_SEC;
           const signed = await signValue(
