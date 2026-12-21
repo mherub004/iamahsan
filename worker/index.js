@@ -320,37 +320,38 @@ export default {
         // Forward to Cloudflare Turnstile verification (URL-encoded safely)
         const secret = env.TURNSTILE_SECRET; // must be set via `wrangler secret`
         const params = new URLSearchParams({ secret, response: token });
-          // Abortable fetch with timeout (10 seconds)
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 10000);
-          // const verifyRes = await fetch(
-            // `https://challenges.cloudflare.com/turnstile/v0/siteverify`,
+        // Abortable fetch with timeout (10 seconds)
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        let verifyRes;
+        try {
+          verifyRes = await fetch(
+            `https://challenges.cloudflare.com/turnstile/v0/siteverify`,
             {
-              // method: 'POST',
-              // headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              // body: params.toString(),
-              // signal: controller.signal,
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: params.toString(),
+              signal: controller.signal,
             }
           );
+        } catch (e) {
           clearTimeout(timeoutId);
-          if (!verifyRes.ok) {
-            console.error('Siteverify HTTP error', verifyRes.status);
-            return new Response(JSON.stringify({ ok: false, error: 'Verification request error' }), {
-              status: 500,
-              headers: { 'Content-Type': 'application/json' },
-            });
-          }
-          const result = await verifyRes.json();
-        const verifyRes = await fetch(
-          `https://challenges.cloudflare.com/turnstile/v0/siteverify`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: params.toString(),
-          }
-        );
+          console.error('Siteverify request failed', e);
+          return new Response(JSON.stringify({ ok: false, error: 'Verification request failed' }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        clearTimeout(timeoutId);
+        if (!verifyRes.ok) {
+          console.error('Siteverify HTTP error', verifyRes.status);
+          return new Response(JSON.stringify({ ok: false, error: 'Verification request error' }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
         const result = await verifyRes.json();
-          console.log('Turnstile siteverify response', result);
+        console.log('Turnstile siteverify response', result);
 
         if (result.success && secret) {
           if (!EXPECTED_HOSTNAMES.has(result.hostname)) {
