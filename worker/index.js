@@ -305,6 +305,7 @@ export default {
         }
 
         // Forward to Cloudflare Turnstile verification (URL-encoded safely)
+          console.log('Turnstile verification: secret present', !!secret);
         const secret = env.TURNSTILE_SECRET; // must be set via `wrangler secret`
         const params = new URLSearchParams({ secret, response: token });
         const verifyRes = await fetch(
@@ -316,6 +317,7 @@ export default {
           }
         );
         const result = await verifyRes.json();
+          console.log('Turnstile siteverify response', result);
 
         if (result.success && secret) {
           // Issue a signed, HttpOnly cookie so returning visitors skip the challenge.
