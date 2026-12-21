@@ -149,6 +149,7 @@ function challengePage(returnTo) {
   .foot { margin-top: 1rem; font-size: .75rem; letter-spacing: .4px;
           text-transform: uppercase; color: #8a8a95; }
 </style>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 </head>
 <body>
   <div class="card" id="card">
