@@ -62,6 +62,7 @@ export const Layout = ({ data, location, children }) => {
     <div>
       <Helmet htmlAttributes={{ lang: 'en' }}>
         <link rel="shortcut icon" type="image/png" href={favicon} />
+                <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         {location?.pathname && (
           <link
             rel="canonical"
