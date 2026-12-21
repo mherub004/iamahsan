@@ -61,6 +61,16 @@ export const Layout = ({ data, location, children }) => {
   return (
     <div>
       <Helmet htmlAttributes={{ lang: 'en' }}>
+          {/* Open Graph / Twitter meta tags for rich previews */}
+          <meta property="og:title" content="Mherub Ahsan's Website" />
+          <meta property="og:description" content="IT systems, cloud engineering, and practical AI. Notes and projects from Mherub Ahsan." />
+          <meta property="og:image" content="https://iamahsan.org/static/logo.png" />
+          <meta property="og:url" content="https://iamahsan.org" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content="Mherub Ahsan's Website" />
+          <meta name="twitter:description" content="IT systems, cloud engineering, and practical AI. Notes and projects from Mherub Ahsan." />
+          <meta name="twitter:image" content="https://iamahsan.org/static/logo.png" />
+          <link rel="apple-touch-icon" href="/favicon.ico" />
         <link rel="shortcut icon" type="image/png" href={favicon} />
                 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         {location?.pathname && (
