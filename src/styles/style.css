@@ -983,7 +983,7 @@ a.navbar-icon {
 .sidebar-card,
 .sidebar-card:last-child {
   padding: 0.85rem 1rem;
-  background: var(--color-background-card);
+  background: var(--color-background-alternate);
   border: 1px solid var(--color-border-card);
   border-radius: var(--border-radius);
   margin: 1rem;
@@ -1473,6 +1473,8 @@ ul.hero-eras {
   width: 150px;
   max-width: 150px;
   margin: 0 auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow-elevated);
 }
 
 .hero-bubble {
@@ -1482,7 +1484,7 @@ ul.hero-eras {
   margin-top: 1.25rem;
   max-width: 250px;
   padding: 0.6rem 0.9rem;
-  background: var(--color-background-card);
+  background: var(--color-background-alternate);
   border: 1px solid var(--color-border-card);
   border-radius: var(--border-radius);
   font-size: 0.9rem;
@@ -1498,7 +1500,7 @@ ul.hero-eras {
     width: 12px;
     height: 12px;
     transform: translateX(-50%) rotate(45deg);
-    background: var(--color-background-card);
+    background: var(--color-background-alternate);
     border-top: 1px solid var(--color-border-card);
     border-left: 1px solid var(--color-border-card);
   }
@@ -1595,6 +1597,8 @@ time {
   .hero-image {
     width: 250px;
     max-width: 250px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-elevated);
   }
 }
 
@@ -1920,7 +1924,7 @@ a time.new-post {
 .card {
   position: relative;
   padding: 0.75rem;
-  background: var(--color-background-card);
+  background: var(--color-background-alternate);
   border-radius: var(--border-radius);
   border: 2px solid var(--color-border-card);
   box-shadow: var(--box-shadow);
@@ -2199,7 +2203,7 @@ img.image-float {
   gap: 1.25rem;
   margin-top: 1rem;
   padding: 1rem 1.25rem;
-  background: var(--color-background-card);
+  background: var(--color-background-alternate);
   border: 1px solid var(--color-border-card);
   border-radius: 0.75rem;
 
@@ -2247,7 +2251,7 @@ img.image-float {
   flex-direction: column;
   gap: 0.25rem;
   padding: 1rem 1.25rem;
-  background: var(--color-background-card);
+  background: var(--color-background-alternate);
   border: 1px solid var(--color-border-card);
   border-radius: 0.75rem;
   font-weight: 600;

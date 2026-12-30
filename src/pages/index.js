@@ -81,7 +81,7 @@ export default function Index({ data }) {
               </p>
             </div>
             <div className="hero-image-container">
-              <img src="/ram.png" className="hero-image" alt="Mherub Ahsan" />
+              <img src="/hero-mherub.svg" className="hero-image" alt="Mherub Ahsan – IT Systems, Cloud Engineering & AI" />
               <aside className="hero-bubble">
                 IT systems · Cloud · Practical AI — find me at{' '}
                 <a href="https://iamahsan.org">iamahsan.org</a>!
