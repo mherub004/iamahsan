@@ -4,7 +4,7 @@ import { Link } from 'gatsby'
 export const AuthorCard = () => {
   return (
     <aside className="author-card">
-      <img src="/ram.png" alt="" width="80" height="80" />
+      <img src="/logo.png" alt="Mherub Ahsan" width="80" height="80" />
       <p>
         Hey! I'm Mherub, an IT System Administrator and M.Sc. Data Science
         student tending to this digital garden. You can read{' '}
